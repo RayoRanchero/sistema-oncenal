@@ -1,2 +1,68 @@
-# sistema-oncenal
-⚡ Rayo Ranchero Oncenal™ | Creador del Sistema EDUARDOBIGOS™ y la Oncena. Centro real en el 6, simetría 5-6-5, acarreo en 11. 🤠
+# ⚡ Sistema Oncenal — EDUARDOBIGOS™
+
+**Autor:** Eduardo Alfonso Rojas Rojas (Rayo Ranchero Oncenal™)  
+**Titular de Derechos:** Eduardo Alfonso Rojas Rojas  
+**Obra registrada:** Dirección Nacional de Derecho de Autor (DNDA), Colombia  
+**Año de Creación:** 2026  
+**Lugar:** Bogotá D.C., Colombia  
+
+---
+
+## 📖 Descripción de la Obra
+
+El **Sistema Oncenal** es una propuesta de notación, arquitectura física y diseño pedagógico de base 11, sin cero posicional activo, fundamentada en el marco simbólico de las *Matemáticas Suprafísicas*.
+
+Su tesis central es la superación de la asimetría estructural del sistema decimal (cuyo punto medio es 4.5, fraccionario) mediante un ciclo de 11 posiciones con un **centro real, entero y único: el 6**.
+
+### Propiedades estructurales verificables
+
+* **Centro real en el 6:** eje entero y único del ciclo.
+* **Simetría bilateral 5-6-5:** 5 posiciones a cada lado del eje central.
+* **Acarreo en el Once Real (11):** el ciclo se cierra en 11, no en 10.
+* **Eduardobigos:** secuencia activa de unidades `1, 2, 3, 4, 5, 6, 7, 8, 9, °`.
+* **Ábaco Simétrico Oncenal:** 11 cuentas por varilla, con cuenta central diferenciada (color/textura) como eje físico de equilibrio.
+* **Simbología del Rayo:** glifos propios (`⚡`, `°`, 5 modificado de 3 segmentos) para la décima unidad.
+
+### Delimitación de alcance
+
+Esta obra **no pretende reemplazar el sistema decimal ni corregir la matemática formal**. Es una propuesta de **diseño, notación y pedagogía** con identidad propia, registrada como obra literaria inédita de carácter científico y técnico. La *Ciencia Suprafísica* se emplea como marco simbólico y pedagógico complementario.
+
+---
+
+## 🧩 Módulos incluidos en esta aplicación
+
+1. **Sistema Oncenal:** convertidor decimal → oncenal, matriz de verificación (0–111) y arquitectura del token ONCENA.
+2. **Calculadora Rayo Ranchero:** calculadora funcional con modo Oncenal, modo BIGOS, π y modo relax de 6 Hz.
+3. **Ray Pig — Oncenal Assault:** juego arcade de desplazamiento lateral con jefe final y sistema de vidas 11.
+4. **Block Puzzle Oncenal 11×11:** rompecabezas de bloques con puntuación en múltiplos de 11.
+5. **Oncena Saga:** modo combinado de acción y mini-puzzle recurrente con ranking persistente.
+6. **Micro Editor:** plantillas editables de tablero, física y arcade.
+7. **Calendario Oncenal:** conversión de fecha y hora decimal a estructura oncenal (meses de 33 días, años de 363 días + Días del At).
+
+---
+
+## 🛠️ Cómo ejecutar
+
+Este repositorio contiene un archivo `index.html` autocontenido (HTML + CSS + JavaScript). No requiere instalación ni dependencias externas.
+
+* **En local:** descarga el repositorio y abre `index.html` en cualquier navegador moderno.
+* **En línea:** activa GitHub Pages en la configuración del repositorio (rama `main`, carpeta raíz) y accede a la URL generada.
+
+---
+
+## 📚 Registro y derechos
+
+* **Obra registrada:** DNDA, Colombia (Sistema Oncenal / Eduardobigos / Ábaco Simétrico Oncenal).
+* **Licencia:** Obra registrada. Uso pedagógico y de referencia con atribución al autor. Para usos comerciales, contactar al titular de derechos.
+
+---
+
+## 🔗 Enlaces del autor
+
+* **X (Twitter):** [@edumotivacional](https://x.com/edumotivacional)
+* **TikTok:** [@rayoranchero](https://www.tiktok.com/@rayoranchero)
+* **GitHub:** [RayoRanchero](https://github.com/RayoRanchero)
+
+---
+
+*⚡ Rayo Ranchero Oncenal™ — Centro real en el 6, simetría 5-6-5, acarreo en 11. 🤠*
