@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>⚡ ONCENA TECH ⚡</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --section: #21262d;
+            --border: #30363d;
+            --naranja: #ff9900;
+            --azul: #58a6ff;
+            --texto: #c9d1d9;
+            --texto-muted: #8b949e;
+            --dorado: #FFD700;
+            --neon: #39ff14;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--texto);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .pantalla { display: none; width: 100%; max-width: 800px; }
+        .pantalla.activa { display: block; }
+
+        /* Pantalla de inicio */
+        .pantalla-inicio { text-align: center; padding: 20px; }
+        .empresa { color: var(--dorado); font-size: 3rem; margin-bottom: 0.5rem; text-shadow: 0 0 20px var(--naranja); }
+        .subtitulo { color: var(--texto-muted); font-size: 1.2rem; margin-bottom: 2rem; }
+        #canvasInicio { display: block; margin: 0 auto; background: #000; border-radius: 12px; border: 2px solid var(--naranja); }
+        .accesos { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem; }
+        .accesos button {
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            background: var(--section);
+            color: var(--texto);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .accesos button:hover { border-color: var(--naranja); }
+
+        /* Contenedores generales */
+        .container {
+            background: var(--panel);
+            border: 2px solid var(--naranja);
+            border-radius: 11px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.2);
+        }
+        h1 { color: var(--naranja); text-align: center; font-size: 24px; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: var(--texto-muted); font-size: 14px; margin-bottom: 25px; }
+        .section {
+            background: var(--section);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        h2 { color: var(--azul); font-size: 18px; margin-top: 0; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input[type="number"], input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 12px;
+            background: var(--naranja);
+            border: none;
+            border-radius: 6px;
+            color: var(--bg);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #e68a00; }
+        .result-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: var(--bg);
+            border-left: 4px solid var(--naranja);
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .table-container {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--panel); color: var(--azul); position: sticky; top: 0; }
+        tr:hover { background: var(--section); }
+        .footer-note { font-size: 12px; color: var(--texto-muted); text-align: justify; line-height: 1.5; }
+
+        /* Calculadora */
+        .calc-container {
+            background: var(--section);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        .calc-display {
+            width: 100%;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: right;
+            overflow-x: auto;
+            min-height: 3.5rem;
+            font-family: monospace;
+            color: #fff;
+        }
+        .calc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .calc-buttons button {
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            background: var(--panel);
+            color: var(--texto);
+            border: 1px solid var(--border);
+            transition: filter 0.2s;
+        }
+        .calc-buttons button:hover { filter: brightness(1.2); }
+        .boton-especial { background: var(--naranja) !important; color: var(--bg) !important; }
+        .modes { display: flex; justify-content: space-between; margin-top: 15px; gap: 5px; flex-wrap: wrap; }
+        .modes button {
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            background: var(--panel);
+            color: var(--texto);
+            border: 1px solid var(--border);
+        }
+        .modes button:hover { background: var(--border); }
+        #gof { display: block; margin: 15px auto; background: #000; border-radius: 8px; }
+        #canvasRelax { display: none; margin: 15px auto; background: #000; border-radius: 8px; }
+
+        /* Juego */
+        #gameCanvas { display: block; margin: 0 auto; background: #200000; image-rendering: pixelated; border-radius: 8px; }
+        .controles-juego { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+        .controles-juego button {
+            flex: 1;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.25);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .controles-juego button:active { background: rgba(255,255,255,0.5); }
+
+        /* Historia */
+        .historia-container {
+            background: var(--panel);
+            border: 2px solid var(--naranja);
+            border-radius: 11px;
+            padding: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .historia-texto { font-size: 1.1rem; line-height: 1.6; color: var(--texto); margin-bottom: 1.5rem; }
+        .historia-texto strong { color: var(--naranja); }
+
+        /* Micro Editor */
+        .plantillas-selector { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .plantillas-selector button {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            background: var(--panel);
+            color: var(--texto);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+        .plantillas-selector button.activo { background: var(--naranja); color: var(--bg); }
+        .panel-variables { margin-bottom: 15px; display: none; }
+        .panel-variables.visible { display: block; }
+        .panel-variables label { font-size: 13px; margin-top: 8px; }
+        .panel-variables input[type="range"] { width: 100%; margin-bottom: 8px; }
+        #canvasPlantilla { display: block; margin: 0 auto; background: #000; border-radius: 8px; border: 1px solid var(--border); }
+
+        /* Calendario */
+        .calendario-container { text-align: center; padding: 20px; }
+        .calendario-fecha { font-size: 2rem; color: var(--naranja); margin-bottom: 1rem; }
+        .calendario-hora { font-size: 3rem; color: var(--dorado); font-family: monospace; margin-bottom: 1rem; }
+        .calendario-detalle { font-size: 1.2rem; color: var(--texto-muted); margin-bottom: 0.5rem; }
+        .calendario-decimal { font-size: 1rem; color: var(--texto-muted); font-style: italic; }
+
+        .volver {
+            margin-top: 1.5rem;
+            background: transparent;
+            border: 1px solid var(--texto-muted);
+            color: var(--texto-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .volver:hover { background: var(--texto-muted); color: var(--bg); }
+
+        /* Ranking Saga */
+        .ranking {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .ranking ol { padding-left: 20px; }
+        .ranking li { margin-bottom: 8px; color: var(--texto); }
+        .ranking .nombre { color: var(--dorado); font-weight: bold; }
+        .ranking .puntaje { color: var(--neon); }
+/* ===== SKINS ===== */
+body.skin-dia {
+    --bg: #f5f5f5;
+    --panel: #ffffff;
+    --section: #e8e8e8;
+    --border: #cccccc;
+    --naranja: #ffcc00;
+    --azul: #0066cc;
+    --texto: #222222;
+    --texto-muted: #666666;
+    --dorado: #ff9900;
+    --neon: #00aa00;
+}
+body.skin-dia .container,
+body.skin-dia .calc-container {
+    background: var(--panel);
+    border-color: var(--naranja);
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+}
+body.skin-dia .calc-display {
+    background: #ffffff;
+    color: #222;
+    border-color: #999;
+}
+body.skin-dia .calc-buttons button {
+    background: #f0f0f0;
+    color: #222;
+    border-color: #bbb;
+}
+body.skin-dia .calc-buttons button.boton-especial {
+    background: var(--naranja) !important;
+    color: #222 !important;
+}
+
+body.skin-noche {
+    --bg: #000000;
+    --panel: #0a0a0a;
+    --section: #111111;
+    --border: #00ff00;
+    --naranja: #00ff00;
+    --azul: #00ff00;
+    --texto: #00ff00;
+    --texto-muted: #00aa00;
+    --dorado: #00ff00;
+    --neon: #00ff00;
+}
+body.skin-noche .container,
+body.skin-noche .calc-container {
+    background: #000;
+    border-color: #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+}
+body.skin-noche .calc-display {
+    background: #000;
+    color: #00ff00;
+    border-color: #00ff00;
+    font-family: 'Courier New', monospace;
+}
+body.skin-noche .calc-buttons button {
+    background: #001100;
+    color: #00ff00;
+    border-color: #00ff00;
+}
+body.skin-noche .calc-buttons button.boton-especial {
+    background: #00ff00 !important;
+    color: #000 !important;
+}
+
+body.skin-crazy {
+    --bg: #0a0a1a;
+    --panel: #111122;
+    --section: #1a1a33;
+    --border: #ff9900;
+    --naranja: #ff9900;
+    --azul: #FFD700;
+    --texto: #FFD700;
+    --texto-muted: #cc9900;
+    --dorado: #FFD700;
+    --neon: #39ff14;
+}
+body.skin-crazy .container,
+body.skin-crazy .calc-container {
+    background: #0a0a1a;
+    border-color: #ff9900;
+    box-shadow: 0 0 25px rgba(255, 153, 0, 0.5);
+}
+body.skin-crazy .calc-display {
+    background: #000;
+    color: #FFD700;
+    border-color: #ff9900;
+    font-family: 'Courier New', monospace;
+}
+body.skin-crazy .calc-buttons button {
+    background: #111122;
+    color: #FFD700;
+    border-color: #ff9900;
+}
+body.skin-crazy .calc-buttons button.boton-especial {
+    background: #ff9900 !important;
+    color: #000 !important;
+}
+    </style>
+</head>
+<body>
+
+    <!-- AVISO SIMPÁTICO -->
+    <div style="max-width: 800px; margin: 0 auto 20px auto; padding: 15px; background: var(--section); border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: 14px; color: var(--texto-muted);">
+        <p style="margin: 0;">
+            ¡Hola, mundo! La idea original era mandar solo el juego, pero entre vueltas, pruebas y falta de tiempo se me vino todo el paquete encima y no alcancé a separarlo. 
+            Así que aquí va el combo completo: el juego, la comparación entre los números normales y los distintos, una calculadora bien normalita (sin enredos) 
+            y hasta un micro editor de videojuegos que no sé quién vaya a usar, pero ahí quedó listo. 
+            Pasa, curiosea y perdona el desorden organizado. ⚡
+        </p>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div class="pantalla activa" id="inicio">
+        <div class="pantalla-inicio">
+            <h1 class="empresa">ONCENA TECH</h1>
+            <p class="subtitulo">El sistema de la Oncena Sagrada</p>
+            <canvas id="canvasInicio" width="800" height="400"></canvas>
+            <div class="accesos">
+                <button onclick="toggleSkin()">🎨 Skin</button>
+                <button onclick="abrirModulo('oncenal')">🔢 Sistema Oncenal</button>
+                <button onclick="abrirModulo('calculadora')">🧮 Calculadora &25-Go</button>
+                <button onclick="abrirModulo('juego')">🐷 Ray Pig</button>
+                <button onclick="abrirModulo('bloques')">🧩 Block Puzzle</button>
+                <button onclick="abrirModulo('saga')">⚔️ Oncena Saga</button>
+                <button onclick="abrirModulo('editor')">🛠️ Micro Editor</button>
+                <button onclick="abrirModulo('calendario')">📅 Calendario</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MÓDULO SISTEMA ONCENAL -->
+    <div class="pantalla" id="oncenal">
+        <div class="container">
+            <h1>⚡ SISTEMA ONCENAL ⚡</h1>
+            <div class="subtitle">Fase 1: Motor Modular Determinista Infinitos</div>
+            <div class="section">
+                <h2>1. Convertidor de Unidades</h2>
+                <label for="decimalInput">Entrada Decimal (Mundo Civil):</label>
+                <input type="number" id="decimalInput" placeholder="Ej. 10, 20, 100, 1111" min="1">
+                <button onclick="procesarConversion()">Transformar Sistema</button>
+                <div class="result-box" id="resultadoConversion">Salida Oncenal: --</div>
+            </div>
+            <div class="section">
+                <h2>2. Matriz de Verificación (0 - 111)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Decimal</th><th>Notación Oncenal</th></tr></thead>
+                        <tbody id="tablaSemilla"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="section">
+                <h2>3. Arquitectura del Token ONCENA</h2>
+                <p style="font-size: 13px; margin: 0 0 10px 0;"><strong>Suministro Máximo Inmutable:</strong> 121.000.000 ONCENA (11² × 1.000.000)</p>
+                <div class="footer-note">
+                    <strong>Mecanismo de Escasez (Estilo Bitcoin):</strong> El 55% de la flota está reservado para recompensas de minería pasiva mediante Staking (Bloqueo + Uso). El protocolo implementa un Halving automático cada 365 días, reduciendo la tasa de emisión a la mitad para proteger el valor del activo. Los tokens del equipo de desarrollo (11%) incorporan un candado estricto de Cliff de 12 meses seguido de un Vesting lineal de 36 meses.
+                </div>
+            </div>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+    <!-- MÓDULO CALCULADORA -->
+    <div class="pantalla" id="calculadora">
+        <div class="calc-container">
+            <h2 style="color: var(--naranja); text-align: center;">Calculadora Rayo Ranchero &7</h2>
+            <div class="calc-display" id="display">0</div>
+            <div class="calc-buttons" id="tecladoBase"></div>
+            <div class="calc-buttons" id="filaAvanzada" style="display: none; margin-top: 8px;"></div>
+            <div class="modes">
+                <button onclick="toggleAdvanced()">🔁 Adv</button>
+                <button onclick="toggleConscience()">🤖 Consciencia</button>
+                <button onclick="toggleOncenal()" id="btnOncenal">Oncenal: OFF</button>
+                <button onclick="toggleBigos()" id="btnBigos">🌀 BIGOS</button>
+                <button onclick="togglePi()" id="btnPi">π</button>
+                <button onclick="toggle6Hz()" id="btn6Hz">🎵 6 Hz</button>
+            </div>
+            <canvas id="gof" width="200" height="200" style="display: none;"></canvas>
+            <canvas id="canvasRelax" width="300" height="200"></canvas>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+    <!-- MÓDULO RAY PIG CLÁSICO -->
+    <div class="pantalla" id="juego">
+        <div id="historiaJuego" class="historia-container">
+            <h2 style="color: var(--naranja); text-align: center;">RAY PIG - ONCENAL ASSAULT</h2>
+            <p class="historia-texto">
+                En un universo donde el sistema decimal ha fracturado la realidad, un marrano llamado <strong>Ray Pig</strong> ha sido elegido por el Rayo ⚡ para restaurar la Oncena Sagrada. Su misión: destruir los ceros huecos que amenazan con colapsar el plano 5. ¡Adelante, Ray Pig! El destino de la simetría está en tus manos.
+            </p>
+            <button onclick="comenzarJuego()" style="display: block; margin: 0 auto;">Comenzar Aventura</button>
+        </div>
+        <div id="juegoContainer" style="display: none;">
+            <h2 style="color: var(--naranja); text-align: center;">RAY PIG - ONCENAL ASSAULT</h2>
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            <div class="controles-juego">
+                <div style="display: flex; gap: 10px;">
+                    <button id="btnLeft">←</button>
+                    <button id="btnRight">→</button>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btnJump">SALTAR</button>
+                    <button id="btnShoot">DISPARAR</button>
+                </div>
+            </div>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+    <!-- MÓDULO BLOCK PUZZLE -->
+    <div class="pantalla" id="bloques">
+        <h2 style="color: var(--naranja); text-align: center;">🧩 Block Puzzle Oncenal 11×11</h2>
+        <p style="text-align: center; color: var(--texto-muted);">Toca una pieza y luego el tablero para colocarla. Completa filas o columnas para sumar 11 puntos.</p>
+        <canvas id="canvasBloques" width="400" height="400" style="display: block; margin: 0 auto; background: #000; border-radius: 8px; border: 1px solid var(--border);"></canvas>
+        <div style="text-align: center; margin-top: 10px;">
+            <span id="puntosBloques" style="color: var(--dorado); font-size: 1.5rem; font-weight: bold;">Puntos: 0</span>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+  <!-- MÓDULO ONCENA SAGA (MENÚ) -->
+    <div class="pantalla" id="saga">
+        <div class="container">
+            <h1>⚔️ ONCENA SAGA</h1>
+            <div class="subtitle">Niveles infinitos - Combina Ray Pig y Block Puzzle</div>
+            <div class="section">
+                <h2>🏆 Mejores Puntuaciones</h2>
+                <div class="ranking" id="rankingInicio"></div>
+                <button onclick="reiniciarRecords()" style="margin-top: 10px; background: #ff3300; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;">🗑️ Reiniciar Récords</button>
+            </div>
+            <button onclick="iniciarSaga()" style="width: 100%;">Comenzar Saga</button>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+    <!-- MÓDULO JUEGO ONCENA SAGA (CANVAS) -->
+    <div class="pantalla" id="sagaJuego">
+        <h2 style="color: var(--naranja); text-align: center;">ONCENA SAGA - NIVEL <span id="nivelActualDisplay">1</span></h2>
+        <canvas id="sagaCanvas" width="800" height="400"></canvas>
+        <div class="controles-juego">
+            <div style="display: flex; gap: 10px;">
+                <button id="sagaBtnLeft">←</button>
+                <button id="sagaBtnRight">→</button>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button id="sagaBtnJump">SALTAR</button>
+                <button id="sagaBtnShoot">DISPARAR</button>
+            </div>
+        </div>
+        <button class="volver" onclick="cerrarSagaJuego()">Volver al Inicio</button>
+    </div>
+
+    <!-- MÓDULO MICRO EDITOR -->
+    <div class="pantalla" id="editor">
+        <h2 style="color: var(--naranja); text-align: center;">Micro Editor de Juegos</h2>
+        <p style="text-align: center; color: var(--texto-muted); font-size: 0.9rem;">Elige una plantilla, ajusta las variables y prueba al instante.</p>
+        <div class="plantillas-selector">
+            <button onclick="cargarPlantilla('tablero')" id="btnPlantillaTablero">🔲 Tablero 11×11</button>
+            <button onclick="cargarPlantilla('fisica')" id="btnPlantillaFisica">⭕ Física Oncenal</button>
+            <button onclick="cargarPlantilla('arcade')" id="btnPlantillaArcade">🐷 Arcade Ray Pig</button>
+        </div>
+        <div class="panel-variables" id="panelVariables"></div>
+        <button onclick="probarPlantilla()" style="margin-bottom: 10px;">▶ Probar Plantilla</button>
+        <canvas id="canvasPlantilla" width="400" height="300"></canvas>
+        <div style="margin-top: 15px;">
+            <label>Código de la plantilla (editable):</label>
+            <textarea id="codigoEditor" style="width: 100%; height: 150px; background: var(--bg); color: var(--texto); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; font-family: monospace;"></textarea>
+            <button style="margin-top: 0.5rem;" onclick="ejecutarCodigo()">Ejecutar Código Personalizado</button>
+            <div class="salida-editor" id="salidaEditor"></div>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+    <!-- MÓDULO CALENDARIO -->
+    <div class="pantalla" id="calendario">
+        <div class="container">
+            <h1>📅 Calendario Oncenal</h1>
+            <div class="calendario-container">
+                <div class="calendario-fecha" id="calFecha">Cargando...</div>
+                <div class="calendario-hora" id="calHora">--:--:--</div>
+                <div class="calendario-detalle" id="calDetalle"></div>
+                <div class="calendario-decimal" id="calDecimal"></div>
+            </div>
+
+            <div class="section" style="margin-top: 20px;">
+                <h2>Calculadora de Edad Oncenal</h2>
+                <label for="fechaNacimiento">Tu fecha de nacimiento (decimal):</label>
+<input type="date" id="fechaNacimiento" value="1856-07-10">
+<label for="fechaFallecimiento">Fecha de fallecimiento (opcional, si aplica):</label>
+<input type="date" id="fechaFallecimiento" value="1943-01-07">
+                <button onclick="calcularEdadOncenal()">Calcular mi Edad Oncenal</button>
+                <div class="result-box" id="resultadoEdadOncenal">--</div>
+                <p style="font-size: 12px; color: var(--texto-muted); margin-top: 10px;">
+                    * Ejemplo precargado: Nikola Tesla (10/07/1856), inspirador de Tera-El.
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>La Verdad sobre el Año Bisiesto</h2>
+                <div class="footer-note" style="font-size: 14px; line-height: 1.6;">
+                    El año bisiesto no es una ley de la naturaleza. Es un parche que la humanidad inventó para corregir un error de diseño del calendario decimal. La Tierra no tarda 365 días exactos en dar la vuelta al Sol, sino 365,2422. El sistema decimal, al querer encajar los días en 12 meses irregulares, se vio obligado a añadir un día extra cada cuatro años para no desfasarse de las estaciones. Ese día extra es una muleta, un síntoma de que el sistema no está en armonía con el cosmos.
+                    <br><br>
+                    El calendario oncenal no esconde el residuo: lo reconoce. Los <strong>Días del At</strong> son el cierre del ciclo, el tiempo entre años, el recordatorio de que el universo tiene un margen que no se puede encajar en una cuadrícula decimal. No son una excepción; son parte del sistema. El calendario oncenal no necesita bisiestos ocultos porque su estructura respira con el cosmos.
+                </div>
+            </div>
+        </div>
+        <button class="volver" onclick="cerrarModulo()">Volver al Inicio</button>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. NÚCLEO MATEMÁTICO ONCENAL
+        // ============================================================
+        const SERIE_SEMILLA = [
+            "1", "2", "3", "4", "5", "6", "7", "8", "9", "°",
+            "11", "12", "13", "14", "15", "16", "17", "18", "19", "°1",
+            "21", "22", "23", "24", "25", "26", "27", "28", "29", "2°",
+            "31", "32", "33", "34", "35", "36", "37", "38", "39", "3°",
+            "41", "42", "43", "44", "45", "46", "47", "48", "49", "4°",
+            "51", "52", "53", "54", "55", "56", "57", "58", "59", "5°",
+            "61", "62", "63", "64", "65", "66", "67", "68", "69", "6°",
+            "71", "72", "73", "74", "75", "76", "77", "78", "79", "7°",
+            "81", "82", "83", "84", "85", "86", "87", "88", "89", "8°",
+            "91", "92", "93", "94", "95", "96", "97", "98", "99", "9°",
+            "°1", "°2", "°3", "°4", "°5", "°6", "°7", "°8", "°9", "°°", "111"
+        ];
+
+        function decimalAOncenal(n) {
+            if (n <= 0) return "";
+            if (n <= SERIE_SEMILLA.length) return SERIE_SEMILLA[n - 1];
+            let residuo = (n - 1) % 11;
+            let cociente = Math.floor((n - 1) / 11);
+            let digitos = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '°', '11'];
+            let actual = digitos[residuo];
+            if (cociente > 0) {
+                if (actual === '11') return decimalAOncenal(cociente) + "1";
+                else if (actual === '°') return (cociente === 1 ? "" : decimalAOncenal(cociente)) + "°";
+                return decimalAOncenal(cociente) + actual;
+            }
+            return actual;
+        }
+
+        function oncenalADecimal(str) {
+            if (!str) return 0;
+            for (let i = 0; i < SERIE_SEMILLA.length; i++) {
+                if (SERIE_SEMILLA[i] === str) return i + 1;
+            }
+            return parseInt(str.replace('°', '10')) || 0;
+        }
+
+        // ============================================================
+        // 2. COMPRESIÓN/DESCOMPRESIÓN DE RÉCORDS CON &25-GO
+        // ============================================================
+        const STORAGE_KEY = 'oncenaSaga_records';
+
+        function guardarRecords(records) {
+            const cadena = records.map(r => {
+                const puntajeOnc = decimalAOncenal(r.puntaje);
+                const nivelOnc = decimalAOncenal(r.nivel);
+                const modoCod = r.modo === 'clasico' ? '1' : '2';
+                const generoCod = r.genero === 'M' ? '1' : (r.genero === 'F' ? '2' : '0');
+                return `${r.nombre}|${puntajeOnc}|${nivelOnc}|${modoCod}|${generoCod}|${r.edad || ''}`;
+            }).join(';');
+            localStorage.setItem(STORAGE_KEY, cadena);
+        }
+
+        function cargarRecords() {
+            const cadena = localStorage.getItem(STORAGE_KEY);
+            if (!cadena) return [];
+            return cadena.split(';').filter(parte => parte.trim() !== '').map(parte => {
+                const [nombre, puntajeOnc, nivelOnc, modoCod, generoCod, edad] = parte.split('|');
+                return {
+                    nombre: nombre || '?????',
+                    puntaje: oncenalADecimal(puntajeOnc),
+                    nivel: oncenalADecimal(nivelOnc),
+                    modo: modoCod === '1' ? 'clasico' : 'combinado',
+                    genero: generoCod === '1' ? 'M' : (generoCod === '2' ? 'F' : ''),
+                    edad: edad ? parseInt(edad) : null
+                };
+            });
+        }
+
+        function agregarRecord(nombre, puntaje, nivel, modo, genero, edad) {
+            let records = cargarRecords();
+            records.push({ nombre, puntaje, nivel, modo, genero, edad });
+            records.sort((a, b) => b.puntaje - a.puntaje);
+            records = records.slice(0, 3);
+            guardarRecords(records);
+            actualizarRanking();
+        }
+
+        function actualizarRanking() {
+            const records = cargarRecords();
+            const rankingDiv = document.getElementById('rankingInicio');
+            if (!rankingDiv) return;
+            if (records.length === 0) {
+                rankingDiv.innerHTML = '<p style="color: var(--texto-muted);">Aún no hay récords. ¡Sé el primero!</p>';
+                return;
+            }
+            let html = '<ol>';
+            records.forEach(r => {
+                html += `<li><span class="nombre">${r.nombre}</span> - <span class="puntaje">${r.puntaje} pts</span> (Nivel ${r.nivel}, ${r.modo})`;
+                if (r.genero) html += ` - ${r.genero === 'M' ? 'Masculino' : 'Femenino'}`;
+                if (r.edad) html += ` - ${r.edad} años`;
+                html += `</li>`;
+            });
+            html += '</ol>';
+                        rankingDiv.innerHTML = html;
+        }
+
+        function reiniciarRecords() {
+            localStorage.removeItem(STORAGE_KEY);
+            actualizarRanking();
+                }
+
+        // ============================================================
+        // 3. CONVERTIDOR Y TABLA ONCENAL
+        // ============================================================
+        function procesarConversion() {
+            const inputVal = document.getElementById("decimalInput").value;
+            const resultBox = document.getElementById("resultadoConversion");
+            if (!inputVal || inputVal < 1) { resultBox.innerHTML = "Salida Oncenal: --"; return; }
+            const dec = parseInt(inputVal, 10);
+            resultBox.innerHTML = "Salida Oncenal: " + decimalAOncenal(dec);
+        }
+
+        const tbody = document.getElementById("tablaSemilla");
+        for (let i = 1; i <= 111; i++) {
+            if (i <= 35 || i === 99 || i === 100 || i === 110 || i === 111) {
+                let row = document.createElement("tr");
+                let cellDec = document.createElement("td"); cellDec.innerText = i;
+                let cellOnc = document.createElement("td"); cellOnc.innerText = decimalAOncenal(i);
+                row.appendChild(cellDec); row.appendChild(cellOnc);
+                tbody.appendChild(row);
+            }
+        }
+
+        // ============================================================
+                // 4. CALCULADORA &25-GO
+        // ============================================================
+        let advanced = false, skin = false, bigos = false, conscience = false;
+        let lastOpIsResult = false, bigosValue = 0;
+        let piMode = false, piIndex = 0;
+        const PI_DIGITS = '3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
+        let modoOncenal = false;
+        let contadorAciertos = 0;
+
+        const disp = document.getElementById('display');
+        const btnBigos = document.getElementById('btnBigos');
+        const btnPi = document.getElementById('btnPi');
+        const canvasEl = document.getElementById('gof');
+        const ctx = canvasEl.getContext('2d');
+        const cols = 50, rows = 50;
+        let grid;
+
+        // ============================================================
+        // JUEGO DE LA VIDA DE CONWAY (Consciencia)
+        // ============================================================
+        let lifeLoopId = null;
+        let lifeRunning = false;
+
+        function initLife() {
+            grid = Array.from({ length: rows }, () => Array(cols).fill(0));
+            let semilla = 0;
+            try {
+                const txt = disp.innerText.replace(/[^0-9.-]/g, '');
+                const val = parseFloat(txt) || 0;
+                semilla = Math.abs(Math.round(val)) % 100;
+            } catch (e) { semilla = 30; }
+            const densidad = 0.15 + (semilla / 100) * 0.35;
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    grid[i][j] = Math.random() < densidad ? 1 : 0;
+                }
+            }
+            if (lifeLoopId) cancelAnimationFrame(lifeLoopId);
+            lifeRunning = true;
+            loopLife();
+        }
+
+        function stepLife() {
+            if (!grid || grid.length === 0) return;
+            const next = grid.map(r => r.slice());
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    let n = 0;
+                    for (let di = -1; di <= 1; di++) {
+                        for (let dj = -1; dj <= 1; dj++) {
+                            if (di === 0 && dj === 0) continue;
+                            const ni = (i + di + rows) % rows;
+                            const nj = (j + dj + cols) % cols;
+                            n += grid[ni][nj];
+                        }
+                    }
+                    if (grid[i][j] && (n < 2 || n > 3)) next[i][j] = 0;
+                    else if (!grid[i][j] && n === 3) next[i][j] = 1;
+                }
+            }
+            grid = next;
+        }
+
+        function drawLife() {
+            const cellW = canvasEl.width / cols;
+            const cellH = canvasEl.height / rows;
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    if (grid[i][j]) {
+                        ctx.fillStyle = (i + j) % 2 === 0 ? '#ff9900' : '#FFD700';
+                        ctx.fillRect(j * cellW, i * cellH, cellW - 1, cellH - 1);
+                    }
+                }
+            }
+        }
+
+        function loopLife() {
+            if (!lifeRunning) return;
+            stepLife();
+            drawLife();
+            lifeLoopId = requestAnimationFrame(loopLife);
+        }
+
+        const botonesBase = [
+            'C','←','%','π',
+            '7','8','9','/',
+            '4','5','6','*',
+            '1','2','3','-',
+            '0','.','=','+',
+            '°'
+        ];
+        const tecladoBase = document.getElementById('tecladoBase');
+        botonesBase.forEach(texto => {
+            const btn = document.createElement('button');
+            btn.textContent = texto;
+            if (['C','←','%','π','°'].includes(texto)) btn.classList.add('boton-especial');
+            if (texto === '=') btn.classList.add('boton-especial');
+            btn.addEventListener('click', () => action(texto));
+            tecladoBase.appendChild(btn);
+        });
+
+        const botonesAvanzados = ['√','^','sin','cos','tan','log','(',')'];
+        const filaAvanzada = document.getElementById('filaAvanzada');
+        botonesAvanzados.forEach(texto => {
+            const btn = document.createElement('button');
+            btn.textContent = texto;
+            btn.addEventListener('click', () => action(texto));
+            filaAvanzada.appendChild(btn);
+        });
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function reproducirTono(frecuencia, duracion, tipo = 'sine') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = tipo;
+            osc.frequency.value = frecuencia;
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duracion);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + duracion);
+        }
+        function sonidoRayo() { reproducirTono(880, 0.15, 'sawtooth'); setTimeout(() => reproducirTono(440, 0.1, 'square'), 50); }
+        function sonidoAcierto() { reproducirTono(523.25, 0.1, 'triangle'); setTimeout(() => reproducirTono(659.25, 0.1, 'triangle'), 100); }
+        function sonidoError() { reproducirTono(200, 0.3, 'sawtooth'); }
+        function sonidoGrito() {
+            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.2);
+            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.5);
+            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+        }
+        function sonidoBorrar() { reproducirTono(300, 0.08, 'square'); }
+
+        function action(v) {
+            if (piMode) return;
+            lastOpIsResult = false;
+            if (v === 'C') { disp.innerText = '0'; return; }
+            if (v === '←') { disp.innerText = disp.innerText.slice(0, -1) || '0'; return; }
+            if (v === 'π') { togglePi(); return; }
+            if (v === '°') {
+                if (disp.innerText === '0') disp.innerText = '°';
+                else disp.innerText += '°';
+                sonidoRayo();
+                return;
+            }
+            if (v === '=') { calc(); return; }
+            if (v === '×') v = '*';
+            if (v === '÷') v = '/';
+            if (v === '−') v = '-';
+            disp.innerText = disp.innerText === '0' ? v : disp.innerText + v;
+            if ('*/'.includes(v)) sonidoRayo();
+            else reproducirTono(600, 0.05);
+        }
+
+        function calc() {
+            if (piMode) return;
+            try {
+                let expr = disp.innerText;
+                expr = expr.replace(/°/g, '10');
+                expr = expr.replace(/√/g, 'Math.sqrt');
+                expr = expr.replace(/\^/g, '**');
+                expr = expr.replace(/sin\(/g, 'Math.sin(');
+                expr = expr.replace(/cos\(/g, 'Math.cos(');
+                expr = expr.replace(/tan\(/g, 'Math.tan(');
+                expr = expr.replace(/log\(/g, 'Math.log(');
+                expr = expr.replace(/%/g, '/100');
+                let res = eval(expr);
+
+                if (bigos) {
+                    if (!lastOpIsResult) bigosValue = res + 25;
+                    else bigosValue += 1;
+                    res = bigosValue;
+                    btnBigos.classList.add('bigos-blink');
+                    btnBigos.style.background = 'var(--neon)';
+                }
+
+                if (modoOncenal) disp.innerText = decimalAOncenal(Math.round(res));
+                else disp.innerText = parseFloat(res.toPrecision(16).replace(/\.0+$|(?<=\.[0-9]*[1-9])0+$/g, ''));
+
+                lastOpIsResult = true;
+                contadorAciertos++;
+                sonidoAcierto();
+                if (contadorAciertos % 7 === 0) { sonidoGrito(); disp.innerText = `¡${disp.innerText}! (Combo 7 🤠)`; }
+                if (conscience) initLife();
+            } catch {
+                disp.innerText = 'Error';
+                sonidoError();
+            }
+        }
+
+        function toggleAdvanced() { advanced = !advanced; document.getElementById('filaAvanzada').style.display = advanced ? 'grid' : 'none'; }
+        // ============================================================
+// SKINS: auto, día, noche, crazy (control total)
+// ============================================================
+let skinActual = 'auto';
+
+function aplicarSkin(nombre) {
+    document.body.classList.remove('skin-dia', 'skin-noche', 'skin-crazy');
+    if (nombre === 'dia') document.body.classList.add('skin-dia');
+    else if (nombre === 'noche') document.body.classList.add('skin-noche');
+    else if (nombre === 'crazy') document.body.classList.add('skin-crazy');
+}
+
+function skinPorHora() {
+    const hora = new Date().getHours();
+    return (hora >= 6 && hora < 18) ? 'dia' : 'noche';
+}
+
+function skinAutomatico() {
+    if (skinActual === 'auto') aplicarSkin(skinPorHora());
+}
+
+function toggleSkin() {
+    if (skinActual === 'auto') skinActual = 'dia';
+    else if (skinActual === 'dia') skinActual = 'noche';
+    else if (skinActual === 'noche') skinActual = 'crazy';
+    else skinActual = 'auto';
+
+    if (skinActual === 'auto') skinAutomatico();
+    else aplicarSkin(skinActual);
+
+    const btn = document.querySelector('button[onclick="toggleSkin()"]');
+    if (btn) {
+        const etiqueta = skinActual === 'auto' ? '🎨 Auto' : (skinActual === 'dia' ? '🎨 Día' : (skinActual === 'noche' ? '🎨 Noche' : '🎨 Crazy'));
+        btn.textContent = etiqueta;
+    }
+}
+
+// Inicializar al cargar
+skinActual = 'auto';
+skinAutomatico();
+
+// Revisar cada minuto solo si está en automático
+setInterval(() => {
+    if (skinActual === 'auto') skinAutomatico();
+}, 60000);
+
+const btnSkinInit = document.querySelector('button[onclick="toggleSkin()"]');
+if (btnSkinInit) btnSkinInit.textContent = '🎨 Auto';
+
+        function toggleBigos() {
+            bigos = !bigos; lastOpIsResult = false;
+            if (!bigos) { btnBigos.classList.remove('bigos-blink'); btnBigos.style.background = ''; }
+        }
+        function toggleConscience() {
+            conscience = !conscience;
+            if (conscience) {
+                canvasEl.style.display = 'block';
+                initLife();
+            } else {
+                canvasEl.style.display = 'none';
+                lifeRunning = false;
+                if (lifeLoopId) { cancelAnimationFrame(lifeLoopId); lifeLoopId = null; }
+            }
+        }
+        function toggleOncenal() {
+            modoOncenal = !modoOncenal;
+            const btn = document.getElementById('btnOncenal');
+            btn.textContent = `Oncenal: ${modoOncenal ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('activo', modoOncenal);
+            disp.innerText = '0'; lastOpIsResult = false; bigosValue = 0;
+        }
+        function togglePi() {
+            piMode = !piMode;
+            if (piMode) { piIndex = 0; updatePi(); disp.style.fontFamily = 'monospace'; }
+            else { disp.innerText = '0'; disp.style.fontFamily = 'Courier New'; }
+        }
+        function updatePi() { disp.innerText = PI_DIGITS.substr(piIndex, 16); }
+
+        // ============================================================
+        // 5. MODO RELAX 6 Hz
+        // ============================================================
+        let osc6Hz = null, mod6Hz = null, gain6Hz = null;
+        let canvasRelax = document.getElementById('canvasRelax');
+        let ctxRelax = canvasRelax.getContext('2d');
+        let relaxLoopId = null;
+        let gotas = [];
+        let relaxActivo = false;
+
+        function toggle6Hz() {
+            const btn = document.getElementById('btn6Hz');
+            if (relaxActivo) {
+                if (osc6Hz) { osc6Hz.stop(); osc6Hz = null; }
+                if (mod6Hz) { mod6Hz.stop(); mod6Hz = null; }
+                if (relaxLoopId) { cancelAnimationFrame(relaxLoopId); relaxLoopId = null; }
+                canvasRelax.style.display = 'none';
+                relaxActivo = false;
+                btn.textContent = '🎵 6 Hz';
+                btn.style.background = '';
+                return;
+            }
+            relaxActivo = true;
+            canvasRelax.style.display = 'block';
+            btn.textContent = '🎵 6 Hz ON';
+            btn.style.background = 'var(--neon)';
+
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            osc6Hz = audioCtx.createOscillator();
+            gain6Hz = audioCtx.createGain();
+            mod6Hz = audioCtx.createOscillator();
+            const modGain = audioCtx.createGain();
+
+            osc6Hz.type = 'sine';
+            osc6Hz.frequency.value = 100;
+            mod6Hz.type = 'sine';
+            mod6Hz.frequency.value = 6;
+            modGain.gain.value = 0.5;
+
+            mod6Hz.connect(modGain);
+            modGain.connect(gain6Hz.gain);
+            osc6Hz.connect(gain6Hz);
+            gain6Hz.connect(audioCtx.destination);
+            gain6Hz.gain.value = 0.08;
+
+            osc6Hz.start();
+            mod6Hz.start();
+
+            gotas = [];
+            for (let i = 0; i < 50; i++) {
+                gotas.push({ x: Math.random() * canvasRelax.width, y: Math.random() * canvasRelax.height, v: 1 + Math.random() * 3, l: 5 + Math.random() * 10 });
+            }
+            if (relaxLoopId) cancelAnimationFrame(relaxLoopId);
+            loopRelax();
+        }
+
+        function loopRelax() {
+            if (!relaxActivo) return;
+            ctxRelax.fillStyle = 'rgba(0,0,0,0.1)';
+            ctxRelax.fillRect(0, 0, canvasRelax.width, canvasRelax.height);
+            ctxRelax.strokeStyle = 'var(--neon)';
+            ctxRelax.lineWidth = 1;
+            for (let g of gotas) {
+                ctxRelax.beginPath();
+                ctxRelax.moveTo(g.x, g.y);
+                ctxRelax.lineTo(g.x, g.y + g.l);
+                ctxRelax.stroke();
+                g.y += g.v;
+                if (g.y > canvasRelax.height) {
+                    g.y = -g.l;
+                    g.x = Math.random() * canvasRelax.width;
+                }
+            }
+            relaxLoopId = requestAnimationFrame(loopRelax);
+        }
+        // ============================================================
+        // 6. NAVEGACIÓN Y AISLAMIENTO
+        // ============================================================
+        let gameLoopId = null;
+        let musicIntervalId = null;
+        let inicioLoopId = null;
+        let sagaLoopId = null;
+
+        function abrirModulo(id) {
+            if (gameState === 'playing' || gameState === 'start') {
+                gameState = 'start';
+                if (gameLoopId) { cancelAnimationFrame(gameLoopId); gameLoopId = null; }
+                if (musicIntervalId) { clearInterval(musicIntervalId); musicIntervalId = null; }
+            }
+            if (sagaGameState === 'playing' || sagaGameState === 'start') {
+                sagaGameState = 'start';
+                if (sagaLoopId) { cancelAnimationFrame(sagaLoopId); sagaLoopId = null; }
+                if (sagaMusicIntervalId) { clearInterval(sagaMusicIntervalId); sagaMusicIntervalId = null; }
+            }
+            detenerPlantilla();
+            detenerBloques();
+            if (inicioLoopId) { cancelAnimationFrame(inicioLoopId); inicioLoopId = null; }
+            if (relaxActivo) toggle6Hz();
+
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            if (id === 'juego') {
+                document.getElementById('historiaJuego').style.display = 'block';
+                document.getElementById('juegoContainer').style.display = 'none';
+            }
+            if (id === 'bloques') iniciarBloques();
+            if (id === 'saga') actualizarRanking();
+        }
+
+        function cerrarModulo() {
+            if (gameState === 'playing' || gameState === 'start') {
+                gameState = 'start';
+                if (gameLoopId) { cancelAnimationFrame(gameLoopId); gameLoopId = null; }
+                if (musicIntervalId) { clearInterval(musicIntervalId); musicIntervalId = null; }
+            }
+            if (sagaGameState === 'playing' || sagaGameState === 'start') {
+                sagaGameState = 'start';
+                if (sagaLoopId) { cancelAnimationFrame(sagaLoopId); sagaLoopId = null; }
+                if (sagaMusicIntervalId) { clearInterval(sagaMusicIntervalId); sagaMusicIntervalId = null; }
+            }
+            detenerPlantilla();
+            detenerBloques();
+            if (relaxActivo) toggle6Hz();
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById('inicio').classList.add('activa');
+            iniciarPantallaInicio();
+        }
+
+        // ============================================================
+        // 7. RAY PIG CLÁSICO
+        // ============================================================
+        function comenzarJuego() {
+            document.getElementById('historiaJuego').style.display = 'none';
+            document.getElementById('juegoContainer').style.display = 'block';
+            iniciarJuego();
+        }
+
+        const canvasJuego = document.getElementById('gameCanvas');
+        const ctxJuego = canvasJuego.getContext('2d');
+        let gameState = "start";
+        let score = 0;
+        let lives = 11;
+        let shieldActive = false;
+        let shieldTimer = 0;
+        let lastShieldScore = -1;
+        let player = { x: 100, y: 250, width: 48, height: 48, speed: 5, velocityY: 0, jumping: false };
+        let bullets = [];
+        let enemies = [];
+        let particles = [];
+        let boss = null;
+        let bossSpawned = false;
+        let touchLeft = false;
+        let touchRight = false;
+
+        let gameAudioCtx = null;
+        function initGameAudio() {
+            if (!gameAudioCtx) {
+                gameAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                startMusic();
+            }
+        }
+        function playShootSound() {
+            if (!gameAudioCtx) return;
+            let osc = gameAudioCtx.createOscillator(); let gain = gameAudioCtx.createGain();
+            osc.connect(gain); gain.connect(gameAudioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(150, gameAudioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(800, gameAudioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.15, gameAudioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, gameAudioCtx.currentTime + 0.15);
+            osc.start(); osc.stop(gameAudioCtx.currentTime + 0.15);
+        }
+        function playExplosionSound() {
+            if (!gameAudioCtx) return;
+            let osc = gameAudioCtx.createOscillator(); let gain = gameAudioCtx.createGain();
+            osc.connect(gain); gain.connect(gameAudioCtx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, gameAudioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(40, gameAudioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.2, gameAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, gameAudioCtx.currentTime + 0.3);
+            osc.start(); osc.stop(gameAudioCtx.currentTime + 0.3);
+        }
+        function playPianoSound() {
+            if (!gameAudioCtx) return;
+            const notes = [261.63, 329.63, 392.00];
+            notes.forEach((freq, index) => {
+                let osc = gameAudioCtx.createOscillator(); let gain = gameAudioCtx.createGain();
+                osc.connect(gain); gain.connect(gameAudioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, gameAudioCtx.currentTime + index * 0.15);
+                gain.gain.setValueAtTime(0.2, gameAudioCtx.currentTime + index * 0.15);
+                gain.gain.linearRampToValueAtTime(0.01, gameAudioCtx.currentTime + index * 0.15 + 0.4);
+                osc.start(gameAudioCtx.currentTime + index * 0.15);
+                osc.stop(gameAudioCtx.currentTime + index * 0.15 + 0.4);
+            });
+        }
+        function startMusic() {
+            if (musicIntervalId) return;
+            let notes = [55, 65, 55, 73, 55, 65, 82, 73];
+            let step = 0;
+            musicIntervalId = setInterval(() => {
+                if (gameState === "playing" && gameAudioCtx) {
+                    let osc = gameAudioCtx.createOscillator(); let gain = gameAudioCtx.createGain();
+                    osc.connect(gain); gain.connect(gameAudioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], gameAudioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.08, gameAudioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, gameAudioCtx.currentTime + 0.35);
+                    osc.start(); osc.stop(gameAudioCtx.currentTime + 0.4);
+                    step++;
+                }
+            }, 400);
+        }
+
+        function resetGame() {
+            score = 0; lives = 11; shieldActive = false; shieldTimer = 0; lastShieldScore = -1;
+            player = { x: 100, y: 250, width: 48, height: 48, speed: 5, velocityY: 0, jumping: false };
+            bullets = []; enemies = []; particles = []; boss = null; bossSpawned = false;
+            gameState = "playing";
+        }
+        function handleStartOrReset() {
+            if (gameState === "start") { initGameAudio(); gameState = "playing"; }
+            else if (gameState === "gameover" || gameState === "win") { resetGame(); }
+        }
+        function fireBullet() {
+            if (gameState === "playing") {
+                bullets.push({ x: player.x + player.width, y: player.y + 20, width: 18, height: 8, speed: 12 });
+                playShootSound();
+            }
+        }
+        function playerJump() {
+            if (gameState === "playing" && !player.jumping) {
+                player.velocityY = -14; player.jumping = true;
+            }
+        }
+
+        const keys = {};
+        window.addEventListener('keydown', e => {
+            if (!document.getElementById('juego').classList.contains('activa')) return;
+            keys[e.key] = true;
+            if (e.key === 'Enter') {
+                if (gameState === "start" || gameState === "gameover" || gameState === "win") handleStartOrReset();
+                else fireBullet();
+            }
+            if (e.key.toLowerCase() === 'j') fireBullet();
+            if (e.key === ' ' || e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') playerJump();
+        });
+        window.addEventListener('keyup', e => keys[e.key] = false);
+
+        canvasJuego.addEventListener('touchstart', (e) => { e.preventDefault(); handleStartOrReset(); });
+        canvasJuego.addEventListener('mousedown', (e) => { e.preventDefault(); handleStartOrReset(); });
+
+        document.getElementById('btnLeft').addEventListener('mousedown', (e) => { e.preventDefault(); touchLeft = true; initGameAudio(); });
+        document.getElementById('btnLeft').addEventListener('mouseup', () => touchLeft = false);
+        document.getElementById('btnLeft').addEventListener('mouseleave', () => touchLeft = false);
+        document.getElementById('btnLeft').addEventListener('touchstart', (e) => { e.preventDefault(); touchLeft = true; initGameAudio(); });
+        document.getElementById('btnLeft').addEventListener('touchend', () => touchLeft = false);
+
+        document.getElementById('btnRight').addEventListener('mousedown', (e) => { e.preventDefault(); touchRight = true; initGameAudio(); });
+        document.getElementById('btnRight').addEventListener('mouseup', () => touchRight = false);
+        document.getElementById('btnRight').addEventListener('mouseleave', () => touchRight = false);
+        document.getElementById('btnRight').addEventListener('touchstart', (e) => { e.preventDefault(); touchRight = true; initGameAudio(); });
+        document.getElementById('btnRight').addEventListener('touchend', () => touchRight = false);
+
+        document.getElementById('btnJump').addEventListener('mousedown', (e) => { e.preventDefault(); playerJump(); initGameAudio(); });
+        document.getElementById('btnJump').addEventListener('touchstart', (e) => { e.preventDefault(); playerJump(); initGameAudio(); });
+        document.getElementById('btnShoot').addEventListener('mousedown', (e) => { e.preventDefault(); fireBullet(); initGameAudio(); });
+        document.getElementById('btnShoot').addEventListener('touchstart', (e) => { e.preventDefault(); fireBullet(); initGameAudio(); });
+
+        function spawnEnemy() {
+            if (!boss) enemies.push({ x: 800, y: Math.random() * 100 + 180, width: 40, height: 40, speed: 3 + Math.random() * 2 });
+        }
+        function spawnBoss() {
+            boss = { x: 650, y: 150, width: 100, height: 100, health: 11, speedY: 2.5 };
+            bossSpawned = true; enemies = [];
+        }
+        function createZeroParticles(x, y) {
+            for (let i = 0; i < 16; i++) {
+                particles.push({ x: x, y: y, vx: Math.random() * 10 - 5, vy: Math.random() * -7 - 3, life: 50, color: Math.random() > 0.5 ? '#ff0000' : '#00ff00' });
+            }
+        }
+
+        function gameLoop() {
+            ctxJuego.save();
+            ctxJuego.scale(canvasJuego.width / 800, canvasJuego.height / 400);
+            ctxJuego.fillStyle = '#330000';
+            ctxJuego.fillRect(0, 0, 800, 400);
+            ctxJuego.fillStyle = '#663300';
+            ctxJuego.fillRect(0, 300, 800, 100);
+
+            if (gameState === "start") {
+                ctxJuego.fillStyle = '#ff0000';
+                ctxJuego.font = 'bold 42px Courier New';
+                ctxJuego.fillText('RAY PIG', 240, 140);
+                ctxJuego.fillText('MATRIX ONCENAL', 220, 200);
+                ctxJuego.fillStyle = '#00ff00';
+                ctxJuego.font = 'bold 20px Courier New';
+                if (Math.floor(Date.now() / 400) % 2 === 0) {
+                    ctxJuego.fillText('TOQUE LA PANTALLA O ENTER PARA INICIAR', 160, 300);
+                }
+                ctxJuego.restore();
+                gameLoopId = requestAnimationFrame(gameLoop);
+                return;
+            }
+
+            if (gameState === "playing") {
+                if (keys['ArrowLeft'] || keys['a'] || touchLeft) player.x -= player.speed;
+                if (keys['ArrowRight'] || keys['d'] || touchRight) player.x += player.speed;
+                if (player.x < 0) player.x = 0;
+                if (player.x > 750) player.x = 750;
+
+                player.velocityY += 0.8;
+                player.y += player.velocityY;
+                if (player.y >= 250) { player.y = 250; player.jumping = false; player.velocityY = 0; }
+
+                ctxJuego.fillStyle = '#c68c5e';
+                ctxJuego.fillRect(player.x, player.y, player.width, player.height);
+                ctxJuego.fillStyle = '#000';
+                ctxJuego.fillRect(player.x + 12, player.y + 12, 24, 12);
+                ctxJuego.fillStyle = '#ff0000';
+                ctxJuego.fillRect(player.x + 16, player.y + 15, 6, 6);
+                ctxJuego.fillRect(player.x + 28, player.y + 15, 6, 6);
+
+                if (score % 55 === 0 && score > 0 && lastShieldScore !== score) {
+                    shieldActive = true; shieldTimer = 180; lastShieldScore = score; playPianoSound();
+                }
+                if (shieldTimer > 0) {
+                    shieldTimer--;
+                    ctxJuego.strokeStyle = '#00ffff';
+                    ctxJuego.lineWidth = 4;
+                    ctxJuego.strokeRect(player.x - 6, player.y - 6, player.width + 12, player.height + 12);
+                    ctxJuego.fillStyle = '#00ffff';
+                    ctxJuego.font = 'bold 12px Courier New';
+                    ctxJuego.fillText('♫ PIANO ♫', player.x - 5, player.y - 12);
+                } else { shieldActive = false; }
+
+                for (let i = bullets.length - 1; i >= 0; i--) {
+                    let b = bullets[i];
+                    b.x += b.speed;
+                    ctxJuego.fillStyle = '#c0c0c0';
+                    ctxJuego.fillRect(b.x, b.y, b.width, b.height);
+                    if (b.x > 800) bullets.splice(i, 1);
+                }
+
+                if (score < 231) { if (Math.random() < 0.03) spawnEnemy(); }
+                else { if (!boss && !bossSpawned) spawnBoss(); }
+
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    let e = enemies[i];
+                    e.x -= e.speed;
+                    ctxJuego.fillStyle = '#ff3300';
+                    ctxJuego.fillRect(e.x, e.y, e.width, e.height);
+                    for (let j = bullets.length - 1; j >= 0; j--) {
+                        let b = bullets[j];
+                        if (b.x < e.x + e.width && b.x + b.width > e.x && b.y < e.y + e.height && b.y + b.height > e.y) {
+                            createZeroParticles(e.x + 20, e.y + 20);
+                            playExplosionSound();
+                            score += 11;
+                            enemies.splice(i, 1); bullets.splice(j, 1);
+                            break;
+                        }
+                    }
+                    if (enemies[i] && !shieldActive && player.x < e.x + e.width && player.x + player.width > e.x && player.y < e.y + e.height && player.y + player.height > e.y) {
+                        lives--; enemies.splice(i, 1);
+                    }
+                    if (enemies[i] && e.x < -50) enemies.splice(i, 1);
+                }
+
+                if (boss) {
+                    boss.y += boss.speedY;
+                    if (boss.y > 200 || boss.y < 50) boss.speedY *= -1;
+                    ctxJuego.fillStyle = '#ff0055';
+                    ctxJuego.fillRect(boss.x, boss.y, boss.width, boss.height);
+                    ctxJuego.fillStyle = '#00ff00';
+                    ctxJuego.fillRect(boss.x, boss.y - 15, boss.width * (boss.health / 11), 8);
+                    for (let j = bullets.length - 1; j >= 0; j--) {
+                        let b = bullets[j];
+                        if (b.x < boss.x + boss.width && b.x + b.width > boss.x && b.y < boss.y + boss.height && b.y + b.height > boss.y) {
+                            boss.health--; bullets.splice(j, 1); playExplosionSound();
+                            createZeroParticles(boss.x + 50, boss.y + 50);
+                            if (boss.health <= 0) { score += 111; boss = null; gameState = "win"; }
+                        }
+                    }
+                    if (boss && !shieldActive && player.x < boss.x + boss.width && player.x + player.width > boss.x && player.y < boss.y + boss.height && player.y + player.height > boss.y) {
+                        lives = 0;
+                    }
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    let p = particles[i];
+                    p.x += p.vx; p.y += p.vy; p.life--; p.vy += 0.2;
+                    ctxJuego.save();
+                    ctxJuego.globalAlpha = p.life / 50;
+                    ctxJuego.fillStyle = p.color;
+                    ctxJuego.font = 'bold 16px Courier New';
+                    ctxJuego.fillText('0', p.x, p.y);
+                    ctxJuego.restore();
+                    if (p.life <= 0) particles.splice(i, 1);
+                }
+
+                ctxJuego.fillStyle = '#00ff00';
+                ctxJuego.font = 'bold 20px Courier New';
+                ctxJuego.fillText(`SCORE: ${score}  |  VIDA: ${lives}/11`, 20, 30);
+            }
+
+            if (lives <= 0) {
+                gameState = "gameover";
+                ctxJuego.fillStyle = 'rgba(0,0,0,0.85)';
+                ctxJuego.fillRect(0, 0, 800, 400);
+                ctxJuego.fillStyle = '#ff0000';
+                ctxJuego.font = 'bold 40px Courier New';
+                ctxJuego.fillText('ZERO HUECO - GAME OVER', 160, 180);
+                ctxJuego.fillStyle = '#00ff00';
+                ctxJuego.font = 'bold 20px Courier New';
+                if (Math.floor(Date.now() / 400) % 2 === 0) {
+                    ctxJuego.fillText('CLIC O TOQUE PARA VOLVER A INTENTAR', 180, 260);
+                }
+            }
+
+            if (gameState === "win") {
+                ctxJuego.fillStyle = 'rgba(0,0,0,0.85)';
+                ctxJuego.fillRect(0, 0, 800, 400);
+                ctxJuego.fillStyle = '#00ff00';
+                ctxJuego.font = 'bold 32px Courier New';
+                ctxJuego.fillText('NIVEL 1 COMPLETADO: SISTEMA LIBERADO', 80, 180);
+                ctxJuego.font = 'bold 20px Courier New';
+                if (Math.floor(Date.now() / 400) % 2 === 0) {
+                    ctxJuego.fillText('CLIC O TOQUE PARA REINICIAR', 240, 260);
+                }
+            }
+
+            ctxJuego.restore();
+            gameLoopId = requestAnimationFrame(gameLoop);
+        }
+
+        function iniciarJuego() {
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+            gameState = "start";
+            score = 0; lives = 11;
+            player = { x: 100, y: 250, width: 48, height: 48, speed: 5, velocityY: 0, jumping: false };
+            bullets = []; enemies = []; particles = []; boss = null; bossSpawned = false;
+            gameLoop();
+        }
+
+        // ============================================================
+        // 8. BLOCK PUZZLE ONCENAL 11×11
+        // ============================================================
+        const canvasBloques = document.getElementById('canvasBloques');
+        const ctxBloques = canvasBloques.getContext('2d');
+        let gridBloques = [];
+        let puntosBloques = 0;
+        let piezaActual = null;
+        let bloqueLoopId = null;
+
+        const PIEZAS = [
+            { forma: [[1,1],[1,1]], color: '#ff9900' },
+            { forma: [[1,1,1,1]], color: '#58a6ff' },
+            { forma: [[1,0],[1,1]], color: '#39ff14' },
+            { forma: [[0,1],[1,1]], color: '#FFD700' },
+            { forma: [[1,1,1],[0,1,0]], color: '#8A2BE2' }
+        ];
+
+        function iniciarBloques() {
+            gridBloques = Array.from({ length: 11 }, () => Array(11).fill(null));
+            puntosBloques = 0;
+            piezaActual = null;
+            document.getElementById('puntosBloques').innerText = 'Puntos: 0';
+            if (bloqueLoopId) cancelAnimationFrame(bloqueLoopId);
+            loopBloques();
+        }
+
+        function loopBloques() {
+            ctxBloques.clearRect(0, 0, canvasBloques.width, canvasBloques.height);
+            const w = canvasBloques.width / 11;
+            const h = canvasBloques.height / 11;
+
+            for (let i = 0; i < 11; i++) {
+                for (let j = 0; j < 11; j++) {
+                    ctxBloques.strokeStyle = '#30363d';
+                    ctxBloques.strokeRect(j * w, i * h, w, h);
+                    if (gridBloques[i][j]) {
+                        ctxBloques.fillStyle = gridBloques[i][j];
+                        ctxBloques.fillRect(j * w + 2, i * h + 2, w - 4, h - 4);
+                    }
+                }
+            }
+
+            bloqueLoopId = requestAnimationFrame(loopBloques);
+        }
+
+        function detenerBloques() {
+            if (bloqueLoopId) { cancelAnimationFrame(bloqueLoopId); bloqueLoopId = null; }
+        }
+
+        canvasBloques.addEventListener('click', (e) => {
+            const rect = canvasBloques.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const w = canvasBloques.width / 11;
+            const h = canvasBloques.height / 11;
+            const col = Math.floor(x / w);
+            const fila = Math.floor(y / h);
+
+            if (!piezaActual) {
+                piezaActual = PIEZAS[Math.floor(Math.random() * PIEZAS.length)];
+            }
+
+            let colocada = false;
+            for (let i = 0; i < piezaActual.forma.length; i++) {
+                for (let j = 0; j < piezaActual.forma[i].length; j++) {
+                    if (piezaActual.forma[i][j] === 1) {
+                        const f = fila + i;
+                        const c = col + j;
+                        if (f < 11 && c < 11 && !gridBloques[f][c]) {
+                            gridBloques[f][c] = piezaActual.color;
+                            colocada = true;
+                        }
+                    }
+                }
+            }
+
+            if (colocada) {
+                piezaActual = null;
+                for (let i = 0; i < 11; i++) {
+                    if (gridBloques[i].every(c => c !== null)) {
+                        gridBloques[i].fill(null);
+                        puntosBloques += 11;
+                    }
+                }
+                for (let j = 0; j < 11; j++) {
+                    let colCompleta = true;
+                    for (let i = 0; i < 11; i++) {
+                        if (!gridBloques[i][j]) { colCompleta = false; break; }
+                    }
+                    if (colCompleta) {
+                        for (let i = 0; i < 11; i++) gridBloques[i][j] = null;
+                        puntosBloques += 11;
+                    }
+                }
+                document.getElementById('puntosBloques').innerText = 'Puntos: ' + puntosBloques;
+                if (puntosBloques >= 111) {
+                    alert('¡Sistema liberado! Has alcanzado 111 puntos.');
+                    puntosBloques = 0;
+                    gridBloques = Array.from({ length: 11 }, () => Array(11).fill(null));
+                    document.getElementById('puntosBloques').innerText = 'Puntos: 0';
+                }
+            }
+        });
+
+        // ============================================================
+        // 9. MICRO EDITOR CON PLANTILLAS
+        // ============================================================
+        let plantillaActual = null;
+        let plantillaLoopId = null;
+        let plantillaEstado = {};
+        const canvasPlantilla = document.getElementById('canvasPlantilla');
+        const ctxPlantilla = canvasPlantilla.getContext('2d');
+        const panelVariables = document.getElementById('panelVariables');
+        const codigoEditor = document.getElementById('codigoEditor');
+        const salidaEditor = document.getElementById('salidaEditor');
+
+        const plantillas = {
+            tablero: {
+                nombre: 'Tablero 11×11',
+                variables: [
+                    { id: 'velocidad', label: 'Velocidad de caída', min: 1, max: 10, value: 3 },
+                    { id: 'simbolo', label: 'Símbolo objetivo (1-9, °)', min: 1, max: 10, value: 5 }
+                ],
+                codigo: `// Plantilla: Tablero 11×11`,
+                iniciar: function(vars) {
+                    plantillaEstado = { grid: Array.from({length: 11}, () => Array(11).fill(null)), velocidad: vars.velocidad, simbolo: vars.simbolo === 10 ? '°' : String(vars.simbolo), frame: 0, puntos: 0 };
+                },
+                loop: function() {
+                    const state = plantillaEstado;
+                    const w = canvasPlantilla.width / 11;
+                    const h = canvasPlantilla.height / 11;
+                    ctxPlantilla.clearRect(0, 0, canvasPlantilla.width, canvasPlantilla.height);
+                    for (let i = 0; i < 11; i++) {
+                        for (let j = 0; j < 11; j++) {
+                            ctxPlantilla.strokeStyle = '#30363d';
+                            ctxPlantilla.strokeRect(j * w, i * h, w, h);
+                            if (state.grid[i][j]) {
+                                ctxPlantilla.fillStyle = '#ff9900';
+                                ctxPlantilla.font = 'bold 16px monospace';
+                                ctxPlantilla.textAlign = 'center';
+                                ctxPlantilla.textBaseline = 'middle';
+                                ctxPlantilla.fillText(state.grid[i][j], j * w + w/2, i * h + h/2);
+                            }
+                        }
+                    }
+                    if (state.frame % 30 === 0) {
+                        let col = Math.floor(Math.random() * 11);
+                        for (let row = 10; row >= 0; row--) {
+                            if (!state.grid[row][col]) { state.grid[row][col] = state.simbolo; break; }
+                        }
+                    }
+                    for (let i = 0; i < 11; i++) {
+                        if (state.grid[i].every(c => c !== null)) { state.grid[i].fill(null); state.puntos += 11; }
+                    }
+                    state.frame++;
+                    ctxPlantilla.fillStyle = '#00ff00';
+                    ctxPlantilla.font = 'bold 14px monospace';
+                    ctxPlantilla.textAlign = 'left';
+                    ctxPlantilla.textBaseline = 'top';
+                    ctxPlantilla.fillText(`Puntos: ${state.puntos}`, 5, 5);
+                }
+            },
+            fisica: {
+                nombre: 'Física Oncenal',
+                variables: [
+                    { id: 'gravedad', label: 'Gravedad', min: 0.1, max: 1, step: 0.1, value: 0.5 },
+                    { id: 'esferas', label: 'Esferas iniciales', min: 1, max: 10, value: 5 }
+                ],
+                codigo: `// Plantilla: Física Oncenal`,
+                iniciar: function(vars) {
+                    plantillaEstado = { esferas: [], gravedad: vars.gravedad, frame: 0 };
+                    for (let i = 0; i < vars.esferas; i++) {
+                        plantillaEstado.esferas.push({ x: Math.random() * 300 + 50, y: Math.random() * 100, vx: (Math.random() - 0.5) * 2, vy: 0, valor: Math.floor(Math.random() * 9) + 1 });
+                    }
+                },
+                loop: function() {
+                    const state = plantillaEstado;
+                    ctxPlantilla.clearRect(0, 0, canvasPlantilla.width, canvasPlantilla.height);
+                    for (let e of state.esferas) {
+                        e.vy += state.gravedad; e.x += e.vx; e.y += e.vy;
+                        if (e.x < 10 || e.x > canvasPlantilla.width - 10) e.vx *= -1;
+                        if (e.y > canvasPlantilla.height - 10) { e.y = canvasPlantilla.height - 10; e.vy *= -0.5; }
+                        ctxPlantilla.fillStyle = '#ff9900';
+                        ctxPlantilla.beginPath(); ctxPlantilla.arc(e.x, e.y, 10, 0, Math.PI * 2); ctxPlantilla.fill();
+                        ctxPlantilla.fillStyle = '#000';
+                        ctxPlantilla.font = 'bold 12px monospace';
+                        ctxPlantilla.textAlign = 'center'; ctxPlantilla.textBaseline = 'middle';
+                        ctxPlantilla.fillText(e.valor === 10 ? '°' : e.valor, e.x, e.y);
+                    }
+                    for (let i = 0; i < state.esferas.length; i++) {
+                        for (let j = i + 1; j < state.esferas.length; j++) {
+                            let a = state.esferas[i], b = state.esferas[j];
+                            if (Math.hypot(a.x - b.x, a.y - b.y) < 20 && a.valor === b.valor) {
+                                let nuevoValor = a.valor + 1;
+                                if (nuevoValor > 10) nuevoValor = 1;
+                                state.esferas.splice(j, 1); state.esferas[i].valor = nuevoValor; break;
+                            }
+                        }
+                    }
+                    state.frame++;
+                }
+            },
+            arcade: {
+                nombre: 'Arcade Ray Pig',
+                variables: [
+                    { id: 'velocidad', label: 'Velocidad', min: 1, max: 10, value: 5 },
+                    { id: 'frecuencia', label: 'Frecuencia de obstáculos', min: 10, max: 100, value: 50 }
+                ],
+                codigo: `// Plantilla: Arcade Ray Pig`,
+                iniciar: function(vars) {
+                    plantillaEstado = { player: { x: 50, y: 250, vy: 0, jumping: false }, obstaculos: [], velocidad: vars.velocidad, frecuencia: vars.frecuencia, frame: 0, puntos: 0 };
+                },
+                loop: function() {
+                    const state = plantillaEstado;
+                    ctxPlantilla.clearRect(0, 0, canvasPlantilla.width, canvasPlantilla.height);
+                    ctxPlantilla.fillStyle = '#663300'; ctxPlantilla.fillRect(0, 280, canvasPlantilla.width, 20);
+                    let p = state.player; p.vy += 0.8; p.y += p.vy;
+                    if (p.y >= 250) { p.y = 250; p.vy = 0; p.jumping = false; }
+                    ctxPlantilla.fillStyle = '#38bdf8'; ctxPlantilla.fillRect(p.x, p.y, 30, 30);
+                    if (state.frame % state.frecuencia === 0) state.obstaculos.push({ x: canvasPlantilla.width, y: 260, width: 20, height: 20 });
+                    for (let i = state.obstaculos.length - 1; i >= 0; i--) {
+                        let o = state.obstaculos[i]; o.x -= state.velocidad;
+                        ctxPlantilla.fillStyle = '#ff3300'; ctxPlantilla.fillRect(o.x, o.y, o.width, o.height);
+                        if (o.x < -20) { state.obstaculos.splice(i, 1); state.puntos += 11; }
+                        if (p.x < o.x + o.width && p.x + 30 > o.x && p.y < o.y + o.height && p.y + 30 > o.y) { state.puntos = 0; state.obstaculos = []; }
+                    }
+                    state.frame++;
+                    ctxPlantilla.fillStyle = '#00ff00'; ctxPlantilla.font = 'bold 14px monospace';
+                    ctxPlantilla.textAlign = 'left'; ctxPlantilla.textBaseline = 'top';
+                    ctxPlantilla.fillText(`Puntos: ${state.puntos}`, 5, 5);
+                }
+            }
+        };
+
+        function cargarPlantilla(nombre) {
+            detenerPlantilla();
+            plantillaActual = nombre;
+            const p = plantillas[nombre];
+            if (!p) return;
+            document.querySelectorAll('.plantillas-selector button').forEach(b => b.classList.remove('activo'));
+            document.getElementById('btnPlantilla' + nombre.charAt(0).toUpperCase() + nombre.slice(1)).classList.add('activo');
+            panelVariables.innerHTML = '';
+            panelVariables.classList.add('visible');
+            p.variables.forEach(v => {
+                const label = document.createElement('label'); label.textContent = v.label;
+                const input = document.createElement('input'); input.type = 'range'; input.min = v.min; input.max = v.max; input.step = v.step || 1; input.value = v.value; input.id = 'var_' + v.id;
+                panelVariables.appendChild(label); panelVariables.appendChild(input);
+            });
+            codigoEditor.value = p.codigo;
+        }
+
+        function probarPlantilla() {
+            if (!plantillaActual) { alert('Selecciona una plantilla primero.'); return; }
+            detenerPlantilla();
+            const p = plantillas[plantillaActual];
+            const vars = {};
+            p.variables.forEach(v => { vars[v.id] = parseFloat(document.getElementById('var_' + v.id).value); });
+            p.iniciar(vars);
+            if (plantillaLoopId) cancelAnimationFrame(plantillaLoopId);
+            function loop() {
+                if (!plantillaActual) return;
+                plantillas[plantillaActual].loop();
+                plantillaLoopId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function detenerPlantilla() {
+            if (plantillaLoopId) { cancelAnimationFrame(plantillaLoopId); plantillaLoopId = null; }
+            plantillaActual = null;
+            plantillaEstado = {};
+            ctxPlantilla.clearRect(0, 0, canvasPlantilla.width, canvasPlantilla.height);
+            ctxPlantilla.fillStyle = '#000';
+            ctxPlantilla.fillRect(0, 0, canvasPlantilla.width, canvasPlantilla.height);
+            panelVariables.classList.remove('visible');
+            document.querySelectorAll('.plantillas-selector button').forEach(b => b.classList.remove('activo'));
+        }
+
+        function ejecutarCodigo() {
+            const codigo = codigoEditor.value;
+            salidaEditor.innerHTML = '';
+            salidaEditor.style.background = '#000';
+            try {
+                const fn = new Function(codigo);
+                fn();
+            } catch (e) {
+                salidaEditor.innerHTML = `<span style="color:#ef4444;">Error: ${e.message}</span>`;
+            }
+        }
+
+        // ============================================================
+        // 10. CALENDARIO ONCENAL
+// ============================================================
+const MESES_ONCENALES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'];
+const DIAS_SEMANA_ONCENAL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo', 'Lunario', 'Martario', 'Miercolario', 'Cierre'];
+
+function getOncenalDate(decimalDate) {
+    const añoDecimal = decimalDate.getFullYear();
+    const añoOncenal = decimalAOncenal(añoDecimal);
+    const inicioAño = new Date(añoDecimal, 0, 1);
+    const diasTranscurridos = Math.floor((decimalDate - inicioAño) / (1000 * 60 * 60 * 24));
+    const diasAt = 2;
+    const diasAñoOncenal = 363 + diasAt;
+    let diaEnAño = diasTranscurridos % diasAñoOncenal;
+    if (diaEnAño >= 363) {
+        const dayAt = diaEnAño - 363 + 1;
+        return { year: añoOncenal, dayAt, isDayAt: true, month: null, day: null };
+    }
+    const month = Math.floor(diaEnAño / 33) + 1;
+    const day = (diaEnAño % 33) + 1;
+    return { year: añoOncenal, month, day, isDayAt: false, dayAt: null };
+}
+
+function calcularEdadOncenal() {
+    const fechaNac = document.getElementById('fechaNacimiento').value;
+    const fechaFall = document.getElementById('fechaFallecimiento') ? document.getElementById('fechaFallecimiento').value : '';
+    if (!fechaNac) {
+        document.getElementById('resultadoEdadOncenal').innerText = 'Ingresa una fecha de nacimiento válida.';
+        return;
+    }
+    const nacimiento = new Date(fechaNac + 'T00:00:00');
+    const referencia = fechaFall ? new Date(fechaFall + 'T00:00:00') : new Date();
+    let diasTotales = Math.floor((referencia - nacimiento) / (1000 * 60 * 60 * 24));
+    if (diasTotales < 0) {
+        document.getElementById('resultadoEdadOncenal').innerText = 'La fecha de referencia debe ser posterior al nacimiento.';
+        return;
+    }
+    let añosOncenales = 0;
+    let diasRestantes = diasTotales;
+    let añoContador = 0;
+    while (true) {
+        añoContador++;
+        const diasEnAño = 363 + 2;
+        if (diasRestantes < diasEnAño) break;
+        diasRestantes -= diasEnAño;
+        añosOncenales++;
+    }
+    let mesesOncenales = 0;
+    let diasOncenales = 0;
+    let diaDelAt = 0;
+    if (diasRestantes >= 363) {
+        diaDelAt = diasRestantes - 363 + 1;
+    } else {
+        mesesOncenales = Math.floor(diasRestantes / 33);
+        diasOncenales = (diasRestantes % 33) + 1;
+    }
+    let resultado = `Tu edad oncenal es: <strong>${añosOncenales} años</strong>`;
+    if (mesesOncenales > 0) resultado += `, <strong>${mesesOncenales} meses</strong>`;
+    if (diasOncenales > 0) resultado += `, <strong>${diasOncenales} días</strong>`;
+    if (diaDelAt > 0) resultado += ` y estás en el <strong>Día del At ${diaDelAt}</strong>`;
+    resultado += `<br><span style="font-size: 0.9em; color: var(--texto-muted);">Has completado ${añosOncenales} ciclos oncenales completos.</span>`;
+    document.getElementById('resultadoEdadOncenal').innerHTML = resultado;
+}
+
+function actualizarCalendario() {
+    const ahora = new Date();
+    const fechaOnc = getOncenalDate(ahora);
+    if (!fechaOnc) {
+        document.getElementById('calFecha').innerText = 'Fecha oncenal no disponible';
+        return;
+    }
+    let fechaStr = '';
+    if (fechaOnc.isDayAt) {
+        fechaStr = `Día del At ${fechaOnc.dayAt} (cierre de ciclo), Año ${fechaOnc.year} oncenal`;
+    } else {
+        const nombreMes = MESES_ONCENALES[fechaOnc.month - 1] || 'Oncena';
+        fechaStr = `Día ${fechaOnc.day} de ${nombreMes}, Año ${fechaOnc.year} oncenal`;
+    }
+    document.getElementById('calFecha').innerText = fechaStr;
+    if (!fechaOnc.isDayAt) {
+        const diasTotales = fechaOnc.day + (fechaOnc.month - 1) * 33;
+        const diaSemanaIdx = diasTotales % 11;
+        const nombreDia = DIAS_SEMANA_ONCENAL[diaSemanaIdx];
+        document.getElementById('calDetalle').innerText = `Semana: ${nombreDia}`;
+    } else {
+        document.getElementById('calDetalle').innerText = 'Días del At (cierre de ciclo)';
+    }
+    const hours = ahora.getHours();
+    const minutes = ahora.getMinutes();
+    const seconds = ahora.getSeconds();
+    const segundosDecimales = hours * 3600 + minutes * 60 + seconds;
+    const segundosOncenalesTotales = segundosDecimales / 32.456;
+    const horasOncenales = Math.floor(segundosOncenalesTotales / 121);
+    const resto = segundosOncenalesTotales % 121;
+    const minutosOncenales = Math.floor(resto / 11);
+    const segundosOncenales = Math.floor(resto % 11);
+    document.getElementById('calHora').innerText = `${horasOncenales}:${minutosOncenales}:${segundosOncenales}`;
+    const fechaDecimal = ahora.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    const horaDecimal = ahora.toLocaleTimeString('es-ES');
+    document.getElementById('calDecimal').innerText = `Equivalente decimal: ${fechaDecimal} - ${horaDecimal}`;
+}
+
+setInterval(actualizarCalendario, 1000);
+actualizarCalendario();
+        // ============================================================
+        // 11. PANTALLA DE INICIO (MARRO + JUEGO DE LA VIDA)
+        // ============================================================
+        const canvasInicio = document.getElementById('canvasInicio');
+        const ctxInicio = canvasInicio.getContext('2d');
+        let gridInicio = [];
+        let marrano = { x: 400, y: 200, size: 60, respiracion: 0, parpadeo: 0, salto: 0 };
+
+        function initInicio() {
+            gridInicio = Array.from({ length: 20 }, () => Array(40).fill(0));
+            for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) gridInicio[i][j] = Math.random() < 0.2 ? 1 : 0;
+            if (inicioLoopId) cancelAnimationFrame(inicioLoopId);
+            loopInicio();
+        }
+
+        function stepInicio() {
+            const next = gridInicio.map(r => r.slice());
+            for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) {
+                let n = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]
+                    .reduce((s, [dx, dy]) => s + (gridInicio[(i+dx+20)%20][(j+dy+40)%40] || 0), 0);
+                if (gridInicio[i][j] && (n < 2 || n > 3)) next[i][j] = 0;
+                if (!gridInicio[i][j] && n === 3) next[i][j] = 1;
+            }
+            gridInicio = next;
+        }
+
+        function drawInicio() {
+            ctxInicio.clearRect(0, 0, canvasInicio.width, canvasInicio.height);
+            const w = canvasInicio.width / 40;
+            const h = canvasInicio.height / 20;
+            for (let i = 0; i < 20; i++) for (let j = 0; j < 40; j++) {
+                if (gridInicio[i][j]) {
+                    ctxInicio.fillStyle = '#39ff14';
+                    ctxInicio.fillRect(j * w, i * h, w - 1, h - 1);
+                }
+            }
+            const size = marrano.size * (1 + Math.sin(marrano.respiracion) * 0.05);
+            ctxInicio.fillStyle = '#c68c5e';
+            ctxInicio.beginPath();
+            ctxInicio.arc(marrano.x, marrano.y - marrano.salto, size, 0, Math.PI * 2);
+            ctxInicio.fill();
+            ctxInicio.fillStyle = '#c68c5e';
+            ctxInicio.beginPath();
+            ctxInicio.moveTo(marrano.x - size*0.6, marrano.y - marrano.salto - size*0.6);
+            ctxInicio.lineTo(marrano.x - size*0.2, marrano.y - marrano.salto - size*0.8);
+            ctxInicio.lineTo(marrano.x, marrano.y - marrano.salto - size*0.4);
+            ctxInicio.fill();
+            ctxInicio.beginPath();
+            ctxInicio.moveTo(marrano.x + size*0.6, marrano.y - marrano.salto - size*0.6);
+            ctxInicio.lineTo(marrano.x + size*0.2, marrano.y - marrano.salto - size*0.8);
+            ctxInicio.lineTo(marrano.x, marrano.y - marrano.salto - size*0.4);
+            ctxInicio.fill();
+            ctxInicio.fillStyle = '#000';
+            if (marrano.parpadeo > 0) {
+                ctxInicio.fillRect(marrano.x - size*0.3, marrano.y - marrano.salto - size*0.1, size*0.15, size*0.05);
+                ctxInicio.fillRect(marrano.x + size*0.15, marrano.y - marrano.salto - size*0.1, size*0.15, size*0.05);
+            } else {
+                ctxInicio.beginPath();
+                ctxInicio.arc(marrano.x - size*0.25, marrano.y - marrano.salto - size*0.15, size*0.1, 0, Math.PI * 2);
+                ctxInicio.arc(marrano.x + size*0.25, marrano.y - marrano.salto - size*0.15, size*0.1, 0, Math.PI * 2);
+                ctxInicio.fill();
+            }
+            ctxInicio.fillStyle = '#ff9999';
+            ctxInicio.beginPath();
+            ctxInicio.ellipse(marrano.x, marrano.y - marrano.salto + size*0.1, size*0.3, size*0.2, 0, 0, Math.PI * 2);
+            ctxInicio.fill();
+            ctxInicio.fillStyle = '#000';
+            ctxInicio.beginPath();
+            ctxInicio.arc(marrano.x - size*0.1, marrano.y - marrano.salto + size*0.1, size*0.05, 0, Math.PI * 2);
+            ctxInicio.arc(marrano.x + size*0.1, marrano.y - marrano.salto + size*0.1, size*0.05, 0, Math.PI * 2);
+            ctxInicio.fill();
+        }
+
+        function loopInicio() {
+            stepInicio();
+            drawInicio();
+            marrano.respiracion += 0.02;
+            if (Math.random() < 0.01) marrano.parpadeo = 10;
+            if (marrano.parpadeo > 0) marrano.parpadeo--;
+            if (marrano.salto > 0) marrano.salto -= 2;
+            inicioLoopId = requestAnimationFrame(loopInicio);
+        }
+
+        canvasInicio.addEventListener('click', (e) => {
+            const rect = canvasInicio.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            if (Math.hypot(x - marrano.x, y - marrano.y) < marrano.size * 1.5) {
+                marrano.salto = 20;
+                reproducirTono(300, 0.2, 'sawtooth');
+                setTimeout(() => reproducirTono(500, 0.1, 'triangle'), 100);
+            }
+        });
+
+        function iniciarPantallaInicio() {
+            initInicio();
+        }
+
+        // ============================================================
+        // 12. ONCENA SAGA (JUEGO COMBINADO CON MINI PUZZLE RECURRENTE)
+        // ============================================================
+        const sagaCanvas = document.getElementById('sagaCanvas');
+        const sagaCtx = sagaCanvas.getContext('2d');
+        let sagaGameState = "start";
+        let sagaNivel = 1;
+        let sagaScore = 0;
+        let sagaLives = 11;
+        let sagaPlayer = { x: 100, y: 250, width: 48, height: 48, speed: 5, velocityY: 0, jumping: false };
+        let sagaBullets = [];
+        let sagaEnemies = [];
+        let sagaParticles = [];
+        let sagaBoss = null;
+        let sagaBossSpawned = false;
+        let sagaShieldActive = false;
+        let sagaShieldTimer = 0;
+        let sagaLastShieldScore = -1;
+        let sagaEnemigosDestruidos = 0;
+        let sagaMiniPuzzleActivo = false;
+        let sagaMiniGrid = [];
+        let sagaMiniSecuencia = [];
+        let sagaMiniIndice = 0;
+        let sagaMiniTiempoLimite = 0;
+        let sagaMiniTimerId = null;
+        let sagaMiniNivel = 1;
+        let sagaTouchLeft = false;
+        let sagaTouchRight = false;
+        let sagaMusicIntervalId = null;
+        let sagaGameAudioCtx = null;
+        let modalMostrado = false;
+
+        function sagaInitAudio() {
+            if (!sagaGameAudioCtx) {
+                sagaGameAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                sagaStartMusic();
+            }
+        }
+        function sagaStartMusic() {
+            if (sagaMusicIntervalId) return;
+            let notes = [55, 65, 55, 73, 55, 65, 82, 73];
+            let step = 0;
+            sagaMusicIntervalId = setInterval(() => {
+                if (sagaGameState === "playing" && sagaGameAudioCtx) {
+                    let osc = sagaGameAudioCtx.createOscillator(); let gain = sagaGameAudioCtx.createGain();
+                    osc.connect(gain); gain.connect(sagaGameAudioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], sagaGameAudioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.08, sagaGameAudioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, sagaGameAudioCtx.currentTime + 0.35);
+                    osc.start(); osc.stop(sagaGameAudioCtx.currentTime + 0.4);
+                    step++;
+                }
+            }, 400);
+        }
+        function sagaPlayShootSound() {
+            if (!sagaGameAudioCtx) return;
+            let osc = sagaGameAudioCtx.createOscillator(); let gain = sagaGameAudioCtx.createGain();
+            osc.connect(gain); gain.connect(sagaGameAudioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(150, sagaGameAudioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(800, sagaGameAudioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.15, sagaGameAudioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, sagaGameAudioCtx.currentTime + 0.15);
+            osc.start(); osc.stop(sagaGameAudioCtx.currentTime + 0.15);
+        }
+        function sagaPlayExplosionSound() {
+            if (!sagaGameAudioCtx) return;
+            let osc = sagaGameAudioCtx.createOscillator(); let gain = sagaGameAudioCtx.createGain();
+            osc.connect(gain); gain.connect(sagaGameAudioCtx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, sagaGameAudioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(40, sagaGameAudioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.2, sagaGameAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, sagaGameAudioCtx.currentTime + 0.3);
+            osc.start(); osc.stop(sagaGameAudioCtx.currentTime + 0.3);
+        }
+
+        function iniciarSaga() {
+            document.getElementById('saga').classList.remove('activa');
+            document.getElementById('sagaJuego').classList.add('activa');
+            sagaNivel = 1;
+            sagaScore = 0;
+            sagaLives = 11;
+            sagaEnemigosDestruidos = 0;
+            sagaMiniPuzzleActivo = false;
+            modalMostrado = false;
+            document.getElementById('nivelActualDisplay').innerText = sagaNivel;
+            sagaIniciarPartida();
+        }
+
+        function cerrarSagaJuego() {
+            sagaGameState = 'start';
+            if (sagaMusicIntervalId) { clearInterval(sagaMusicIntervalId); sagaMusicIntervalId = null; }
+            if (sagaMiniTimerId) { clearTimeout(sagaMiniTimerId); sagaMiniTimerId = null; }
+            document.getElementById('sagaJuego').classList.remove('activa');
+            document.getElementById('saga').classList.add('activa');
+            actualizarRanking();
+        }
+
+        function sagaIniciarPartida() {
+            sagaGameState = "playing";
+            sagaPlayer = { x: 100, y: 250, width: 48, height: 48, speed: 5, velocityY: 0, jumping: false };
+            sagaBullets = []; sagaEnemies = []; sagaParticles = []; sagaBoss = null; sagaBossSpawned = false;
+            sagaEnemigosDestruidos = 0;
+            sagaMiniPuzzleActivo = false;
+            sagaInitAudio();
+            if (sagaLoopId) cancelAnimationFrame(sagaLoopId);
+            sagaGameLoop();
+        }
+
+        function sagaSpawnEnemy() {
+            if (!sagaBoss) {
+                const velocidad = 2 + sagaNivel * 0.5;
+                sagaEnemies.push({ x: 800, y: Math.random() * 100 + 180, width: 40, height: 40, speed: velocidad });
+            }
+        }
+        function sagaSpawnBoss() {
+            sagaBoss = { x: 650, y: 150, width: 100, height: 100, health: 11 + sagaNivel * 2, speedY: 2.5, maxHealth: 11 + sagaNivel * 2 };
+            sagaBossSpawned = true;
+            sagaEnemies = [];
+        }
+        function sagaCreateParticles(x, y) {
+            for (let i = 0; i < 16; i++) {
+                sagaParticles.push({ x: x, y: y, vx: Math.random() * 10 - 5, vy: Math.random() * -7 - 3, life: 50, color: Math.random() > 0.5 ? '#ff0000' : '#00ff00' });
+            }
+        }
+
+        function sagaIniciarMiniPuzzle() {
+            sagaMiniPuzzleActivo = true;
+            sagaMiniIndice = 0;
+            sagaMiniNivel = Math.min(5, 2 + Math.floor(sagaNivel / 2));
+            const tam = sagaMiniNivel;
+            sagaMiniSecuencia = [];
+            const pasos = 3 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < pasos; i++) {
+                sagaMiniSecuencia.push({
+                    fila: Math.floor(Math.random() * tam),
+                    col: Math.floor(Math.random() * tam)
+                });
+            }
+            sagaMiniGrid = Array.from({length: tam}, () => Array(tam).fill(0));
+            sagaMiniTiempoLimite = (pasos * 1.5) + (sagaNivel * 0.1);
+            sagaMiniGrid[sagaMiniSecuencia[0].fila][sagaMiniSecuencia[0].col] = 1;
+            if (sagaMiniTimerId) clearTimeout(sagaMiniTimerId);
+            sagaMiniTimerId = setTimeout(() => {
+                if (sagaMiniPuzzleActivo) {
+                    sagaLives--;
+                    sagaMiniPuzzleActivo = false;
+                    sagaMiniGrid = [];
+                }
+            }, sagaMiniTiempoLimite * 1000);
+        }
+
+        function sagaDibujarMiniPuzzle() {
+            if (!sagaMiniPuzzleActivo) return;
+            const tam = sagaMiniNivel;
+            const w = 200, h = 200;
+            const cw = w / tam, ch = h / tam;
+            const offsetX = (800 - w) / 2;
+            const offsetY = (400 - h) / 2;
+            sagaCtx.save();
+            sagaCtx.fillStyle = 'rgba(0,0,0,0.85)';
+            sagaCtx.fillRect(0, 0, 800, 400);
+            sagaCtx.fillStyle = '#ff9900';
+            sagaCtx.font = 'bold 20px Courier New';
+            sagaCtx.textAlign = 'center';
+            sagaCtx.fillText('¡Sigue la secuencia! Toca las celdas iluminadas en orden', 400, 60);
+            for (let i = 0; i < tam; i++) {
+                for (let j = 0; j < tam; j++) {
+                    sagaCtx.strokeStyle = '#30363d';
+                    sagaCtx.strokeRect(offsetX + j * cw, offsetY + i * ch, cw, ch);
+                    if (sagaMiniGrid[i] && sagaMiniGrid[i][j]) {
+                        sagaCtx.fillStyle = '#39ff14';
+                        sagaCtx.fillRect(offsetX + j * cw + 2, offsetY + i * ch + 2, cw - 4, ch - 4);
+                    }
+                }
+            }
+            sagaCtx.restore();
+        }
+
+        sagaCanvas.addEventListener('click', (e) => {
+            if (!sagaMiniPuzzleActivo) return;
+            const rect = sagaCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const tam = sagaMiniNivel;
+            const w = 200, h = 200;
+            const cw = w / tam, ch = h / tam;
+            const offsetX = (800 - w) / 2;
+            const offsetY = (400 - h) / 2;
+            const col = Math.floor((x - offsetX) / cw);
+            const fila = Math.floor((y - offsetY) / ch);
+            if (fila < 0 || fila >= tam || col < 0 || col >= tam) return;
+            const pasoActual = sagaMiniSecuencia[sagaMiniIndice];
+            if (fila === pasoActual.fila && col === pasoActual.col) {
+                sagaMiniIndice++;
+                if (sagaMiniIndice >= sagaMiniSecuencia.length) {
+                    sagaMiniPuzzleActivo = false;
+                    sagaShieldActive = true;
+                    sagaShieldTimer = 180;
+                    if (sagaMiniTimerId) clearTimeout(sagaMiniTimerId);
+                } else {
+                    sagaMiniGrid = Array.from({length: tam}, () => Array(tam).fill(0));
+                    const siguiente = sagaMiniSecuencia[sagaMiniIndice];
+                    sagaMiniGrid[siguiente.fila][siguiente.col] = 1;
+                }
+            } else {
+                sagaLives--;
+                sagaMiniPuzzleActivo = false;
+                if (sagaMiniTimerId) clearTimeout(sagaMiniTimerId);
+                sagaMiniGrid = [];
+            }
+        });
+
+        const sagaKeys = {};
+        window.addEventListener('keydown', e => {
+            if (!document.getElementById('sagaJuego').classList.contains('activa')) return;
+            sagaKeys[e.key] = true;
+            if (e.key === 'Enter') {
+                if (sagaGameState === "playing") sagaFireBullet();
+            }
+            if (e.key.toLowerCase() === 'j') sagaFireBullet();
+            if (e.key === ' ' || e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') sagaPlayerJump();
+        });
+        window.addEventListener('keyup', e => sagaKeys[e.key] = false);
+
+        document.getElementById('sagaBtnLeft').addEventListener('mousedown', (e) => { e.preventDefault(); sagaTouchLeft = true; sagaInitAudio(); });
+        document.getElementById('sagaBtnLeft').addEventListener('mouseup', () => sagaTouchLeft = false);
+        document.getElementById('sagaBtnLeft').addEventListener('mouseleave', () => sagaTouchLeft = false);
+        document.getElementById('sagaBtnLeft').addEventListener('touchstart', (e) => { e.preventDefault(); sagaTouchLeft = true; sagaInitAudio(); });
+        document.getElementById('sagaBtnLeft').addEventListener('touchend', () => sagaTouchLeft = false);
+
+        document.getElementById('sagaBtnRight').addEventListener('mousedown', (e) => { e.preventDefault(); sagaTouchRight = true; sagaInitAudio(); });
+        document.getElementById('sagaBtnRight').addEventListener('mouseup', () => sagaTouchRight = false);
+        document.getElementById('sagaBtnRight').addEventListener('mouseleave', () => sagaTouchRight = false);
+        document.getElementById('sagaBtnRight').addEventListener('touchstart', (e) => { e.preventDefault(); sagaTouchRight = true; sagaInitAudio(); });
+        document.getElementById('sagaBtnRight').addEventListener('touchend', () => sagaTouchRight = false);
+
+        document.getElementById('sagaBtnJump').addEventListener('mousedown', (e) => { e.preventDefault(); sagaPlayerJump(); sagaInitAudio(); });
+        document.getElementById('sagaBtnJump').addEventListener('touchstart', (e) => { e.preventDefault(); sagaPlayerJump(); sagaInitAudio(); });
+        document.getElementById('sagaBtnShoot').addEventListener('mousedown', (e) => { e.preventDefault(); sagaFireBullet(); sagaInitAudio(); });
+        document.getElementById('sagaBtnShoot').addEventListener('touchstart', (e) => { e.preventDefault(); sagaFireBullet(); sagaInitAudio(); });
+
+        function sagaFireBullet() {
+            if (sagaGameState === "playing" && !sagaMiniPuzzleActivo) {
+                sagaBullets.push({ x: sagaPlayer.x + sagaPlayer.width, y: sagaPlayer.y + 20, width: 18, height: 8, speed: 12 });
+                sagaPlayShootSound();
+            }
+        }
+        function sagaPlayerJump() {
+            if (sagaGameState === "playing" && !sagaMiniPuzzleActivo && !sagaPlayer.jumping) {
+                sagaPlayer.velocityY = -14; sagaPlayer.jumping = true;
+            }
+        }
+
+        function sagaGameLoop() {
+            if (sagaGameState === 'start') return;
+
+            sagaCtx.save();
+            sagaCtx.scale(sagaCanvas.width / 800, sagaCanvas.height / 400);
+            sagaCtx.fillStyle = '#330000';
+            sagaCtx.fillRect(0, 0, 800, 400);
+            sagaCtx.fillStyle = '#663300';
+            sagaCtx.fillRect(0, 300, 800, 100);
+
+            if (sagaGameState === "playing") {
+                if (!sagaMiniPuzzleActivo) {
+                    if (sagaKeys['ArrowLeft'] || sagaKeys['a'] || sagaTouchLeft) sagaPlayer.x -= sagaPlayer.speed;
+                    if (sagaKeys['ArrowRight'] || sagaKeys['d'] || sagaTouchRight) sagaPlayer.x += sagaPlayer.speed;
+                    if (sagaPlayer.x < 0) sagaPlayer.x = 0;
+                    if (sagaPlayer.x > 750) sagaPlayer.x = 750;
+
+                    sagaPlayer.velocityY += 0.8;
+                    sagaPlayer.y += sagaPlayer.velocityY;
+                    if (sagaPlayer.y >= 250) { sagaPlayer.y = 250; sagaPlayer.jumping = false; sagaPlayer.velocityY = 0; }
+
+                    if (sagaScore % 55 === 0 && sagaScore > 0 && sagaLastShieldScore !== sagaScore) {
+                        sagaShieldActive = true; sagaShieldTimer = 180; sagaLastShieldScore = sagaScore;
+                    }
+                    if (sagaShieldTimer > 0) {
+                        sagaShieldTimer--;
+                        sagaCtx.strokeStyle = '#00ffff';
+                        sagaCtx.lineWidth = 4;
+                        sagaCtx.strokeRect(sagaPlayer.x - 6, sagaPlayer.y - 6, sagaPlayer.width + 12, sagaPlayer.height + 12);
+                    } else { sagaShieldActive = false; }
+
+                    sagaCtx.fillStyle = '#c68c5e';
+                    sagaCtx.fillRect(sagaPlayer.x, sagaPlayer.y, sagaPlayer.width, sagaPlayer.height);
+                    sagaCtx.fillStyle = '#000';
+                    sagaCtx.fillRect(sagaPlayer.x + 12, sagaPlayer.y + 12, 24, 12);
+                    sagaCtx.fillStyle = '#ff0000';
+                    sagaCtx.fillRect(sagaPlayer.x + 16, sagaPlayer.y + 15, 6, 6);
+                    sagaCtx.fillRect(sagaPlayer.x + 28, sagaPlayer.y + 15, 6, 6);
+
+                    for (let i = sagaBullets.length - 1; i >= 0; i--) {
+                        let b = sagaBullets[i];
+                        b.x += b.speed;
+                        sagaCtx.fillStyle = '#c0c0c0';
+                        sagaCtx.fillRect(b.x, b.y, b.width, b.height);
+                        if (b.x > 800) sagaBullets.splice(i, 1);
+                    }
+
+                    if (sagaScore < 231) { if (Math.random() < 0.03) sagaSpawnEnemy(); }
+                    else { if (!sagaBoss && !sagaBossSpawned) sagaSpawnBoss(); }
+
+                    for (let i = sagaEnemies.length - 1; i >= 0; i--) {
+                        let e = sagaEnemies[i];
+                        e.x -= e.speed;
+                        sagaCtx.fillStyle = '#ff3300';
+                        sagaCtx.fillRect(e.x, e.y, e.width, e.height);
+
+                        for (let j = sagaBullets.length - 1; j >= 0; j--) {
+                            let b = sagaBullets[j];
+                            if (b.x < e.x + e.width && b.x + b.width > e.x && b.y < e.y + e.height && b.y + b.height > e.y) {
+                                sagaCreateParticles(e.x + 20, e.y + 20);
+                                sagaPlayExplosionSound();
+                                sagaScore += 11;
+                                sagaEnemigosDestruidos++;
+                                sagaEnemies.splice(i, 1); sagaBullets.splice(j, 1);
+                                if (sagaEnemigosDestruidos % 11 === 0) {
+                                    sagaIniciarMiniPuzzle();
+                                }
+                                break;
+                            }
+                        }
+
+                        if (sagaEnemies[i] && !sagaShieldActive && sagaPlayer.x < e.x + e.width && sagaPlayer.x + sagaPlayer.width > e.x && sagaPlayer.y < e.y + e.height && sagaPlayer.y + sagaPlayer.height > e.y) {
+                            sagaLives--; sagaEnemies.splice(i, 1);
+                        }
+                        if (sagaEnemies[i] && e.x < -50) sagaEnemies.splice(i, 1);
+                    }
+
+                    if (sagaBoss) {
+                        sagaBoss.y += sagaBoss.speedY;
+                        if (sagaBoss.y > 200 || sagaBoss.y < 50) sagaBoss.speedY *= -1;
+                        sagaCtx.fillStyle = '#ff0055';
+                        sagaCtx.fillRect(sagaBoss.x, sagaBoss.y, sagaBoss.width, sagaBoss.height);
+                        sagaCtx.fillStyle = '#00ff00';
+                        sagaCtx.fillRect(sagaBoss.x, sagaBoss.y - 15, sagaBoss.width * (sagaBoss.health / sagaBoss.maxHealth), 8);
+
+                        for (let j = sagaBullets.length - 1; j >= 0; j--) {
+                            let b = sagaBullets[j];
+                            if (b.x < sagaBoss.x + sagaBoss.width && b.x + b.width > sagaBoss.x && b.y < sagaBoss.y + sagaBoss.height && b.y + b.height > sagaBoss.y) {
+                                sagaBoss.health--; sagaBullets.splice(j, 1); sagaPlayExplosionSound();
+                                sagaCreateParticles(sagaBoss.x + 50, sagaBoss.y + 50);
+                                if (sagaBoss.health <= 0) {
+                                    sagaScore += 111;
+                                    sagaBoss = null;
+                                    sagaNivel++;
+                                    document.getElementById('nivelActualDisplay').innerText = sagaNivel;
+                                    sagaIniciarPartida();
+                                }
+                            }
+                        }
+
+                        if (sagaBoss && !sagaShieldActive && sagaPlayer.x < sagaBoss.x + sagaBoss.width && sagaPlayer.x + sagaPlayer.width > sagaBoss.x && sagaPlayer.y < sagaBoss.y + sagaBoss.height && sagaPlayer.y + sagaPlayer.height > sagaBoss.y) {
+                            sagaLives = 0;
+                        }
+                    }
+
+                    for (let i = sagaParticles.length - 1; i >= 0; i--) {
+                        let p = sagaParticles[i];
+                        p.x += p.vx; p.y += p.vy; p.life--; p.vy += 0.2;
+                        sagaCtx.save();
+                        sagaCtx.globalAlpha = p.life / 50;
+                        sagaCtx.fillStyle = p.color;
+                        sagaCtx.font = 'bold 16px Courier New';
+                        sagaCtx.fillText('0', p.x, p.y);
+                        sagaCtx.restore();
+                        if (p.life <= 0) sagaParticles.splice(i, 1);
+                    }
+
+                    sagaCtx.fillStyle = '#00ff00';
+                    sagaCtx.font = 'bold 20px Courier New';
+                    sagaCtx.fillText(`NIVEL ${sagaNivel} | SCORE: ${sagaScore} | VIDA: ${sagaLives}/11`, 20, 30);
+                } else {
+                    sagaDibujarMiniPuzzle();
+                }
+            }
+
+            if (sagaLives <= 0) {
+                sagaGameState = "gameover";
+                sagaCtx.fillStyle = 'rgba(0,0,0,0.85)';
+                sagaCtx.fillRect(0, 0, 800, 400);
+                sagaCtx.fillStyle = '#ff0000';
+                sagaCtx.font = 'bold 40px Courier New';
+                sagaCtx.fillText('GAME OVER', 280, 180);
+                sagaCtx.fillStyle = '#00ff00';
+                sagaCtx.font = 'bold 20px Courier New';
+                if (Math.floor(Date.now() / 400) % 2 === 0) {
+                    sagaCtx.fillText('CLIC O TOQUE PARA VOLVER', 250, 260);
+                }
+                if (!modalMostrado) {
+                    modalMostrado = true;
+                    agregarRecord('RAYO', sagaScore, sagaNivel, 'combinado', '', null);
+                }
+            }
+
+            sagaCtx.restore();
+            sagaLoopId = requestAnimationFrame(sagaGameLoop);
+        }
+
+        // Inicializar ranking al cargar
+        actualizarRanking();
+
+        window.onload = () => {
+            iniciarPantallaInicio();
+        };
+
+        // Exponer funciones globales
+        window.abrirModulo = abrirModulo;
+        window.cerrarModulo = cerrarModulo;
+        window.procesarConversion = procesarConversion;
+        window.toggleSkin = toggleSkin;
+        window.toggleAdvanced = toggleAdvanced;
+        window.toggleConscience = toggleConscience;
+        window.toggleOncenal = toggleOncenal;
+        window.toggleBigos = toggleBigos;
+        window.togglePi = togglePi;
+        window.toggle6Hz = toggle6Hz;
+        window.comenzarJuego = comenzarJuego;
+        window.cargarPlantilla = cargarPlantilla;
+        window.probarPlantilla = probarPlantilla;
+        window.ejecutarCodigo = ejecutarCodigo;
+        window.calcularEdadOncenal = calcularEdadOncenal;
+        window.iniciarSaga = iniciarSaga;
+        window.cerrarSagaJuego = cerrarSagaJuego;
+        window.reiniciarRecords = reiniciarRecords;
+    </script>
+</body>
+</html>
