@@ -20,6 +20,7 @@ Su tesis central es la superación de la asimetría estructural del sistema deci
 * **Simetría bilateral 5-6-5:** 5 posiciones a cada lado del eje central.
 * **Acarreo en el Once Real (11):** el ciclo se cierra en 11, no en 10.
 * **Eduardobigos:** secuencia activa de unidades `1, 2, 3, 4, 5, 6, 7, 8, 9, °`.
+* **El décimo símbolo (`°`, `⚡`, `&` o el 5 modificado) se pronuncia **"at"** y representa el valor 10.
 * **Ábaco Simétrico Oncenal:** 11 cuentas por varilla, con cuenta central diferenciada (color/textura) como eje físico de equilibrio.
 * **Simbología del Rayo:** glifos propios (`⚡`, `°`, 5 modificado de 3 segmentos) para la décima unidad.
 
