@@ -455,6 +455,7 @@ body.skin-crazy .calc-buttons button.boton-especial {
             <div class="modes">
                 <button onclick="toggleAdvanced()">🔁 Adv</button>
                 <button onclick="toggleConscience()">🤖 Consciencia</button>
+                <button onclick="toggleClasico()" id="btnClasico" class="activo">🧮 Clásico: ON</button>
                 <button onclick="toggleOncenal()" id="btnOncenal">Oncenal: OFF</button>
                 <button onclick="toggleBigos()" id="btnBigos">🌀 BIGOS</button>
                 <button onclick="togglePi()" id="btnPi">π</button>
@@ -723,7 +724,8 @@ body.skin-crazy .calc-buttons button.boton-especial {
         // ============================================================
                 // 4. CALCULADORA &25-GO
         // ============================================================
-        let advanced = false, skin = false, bigos = false, conscience = false;
+       let advanced = false, skin = false, bigos = false, conscience = false;
+let modoClasico = true; // por defecto: clásico
         let lastOpIsResult = false, bigosValue = 0;
         let piMode = false, piIndex = 0;
         const PI_DIGITS = '3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
@@ -882,49 +884,57 @@ body.skin-crazy .calc-buttons button.boton-especial {
         }
 
         function calc() {
-            if (piMode) return;
-            try { 
-                if (!disp.innerText || disp.innerText.trim() === '') {
+    if (piMode) return;
+    try {
+        if (!disp.innerText || disp.innerText.trim() === '') {
             disp.innerText = 'Error';
             return;
         }
-                let expr = disp.innerText;
-                expr = expr.replace(/°/g, '10');
-                expr = expr.replace(/√/g, 'Math.sqrt');
-                expr = expr.replace(/\^/g, '**');
-                expr = expr.replace(/sin\(/g, 'Math.sin(');
-                expr = expr.replace(/cos\(/g, 'Math.cos(');
-                expr = expr.replace(/tan\(/g, 'Math.tan(');
-                expr = expr.replace(/log\(/g, 'Math.log(');
-                expr = expr.replace(/%/g, '/100');
-                let res = eval(expr);
-
-                if (bigos) {
-                    if (!lastOpIsResult) bigosValue = res + 25;
-                    else bigosValue += 1;
-                    res = bigosValue;
-                    btnBigos.classList.add('bigos-blink');
-                    btnBigos.style.background = 'var(--neon)';
-                }
-
-                if (modoOncenal) {
-    const rounded = Math.round(res);
-    if (rounded < 0) disp.innerText = String(rounded);
-    else if (rounded === 0) disp.innerText = '';
-    else disp.innerText = decimalAOncenal(rounded);
-}
-                else disp.innerText = parseFloat(res.toPrecision(16).replace(/\.0+$|(?<=\.[0-9]*[1-9])0+$/g, ''));
-
-                lastOpIsResult = true;
-                contadorAciertos++;
-                sonidoAcierto();
-                if (contadorAciertos % 7 === 0) { sonidoGrito(); disp.innerText = `¡${disp.innerText}! (Combo 7 🤠)`; }
-                if (conscience) initLife();
-            } catch {
-                disp.innerText = 'Error';
-                sonidoError();
-            }
+        let expr = disp.innerText;
+        expr = expr.replace(/°/g, '10');
+        expr = expr.replace(/√/g, 'Math.sqrt');
+        expr = expr.replace(/\^/g, '**');
+        if (modoClasico) {
+            expr = expr.replace(/sin\(/g, 'Math.sin((Math.PI/180)*');
+            expr = expr.replace(/cos\(/g, 'Math.cos((Math.PI/180)*');
+            expr = expr.replace(/tan\(/g, 'Math.tan((Math.PI/180)*');
+            expr = expr.replace(/log\(/g, 'Math.log10(');
+        } else {
+            expr = expr.replace(/sin\(/g, 'Math.sin(');
+            expr = expr.replace(/cos\(/g, 'Math.cos(');
+            expr = expr.replace(/tan\(/g, 'Math.tan(');
+            expr = expr.replace(/log\(/g, 'Math.log(');
         }
+        expr = expr.replace(/%/g, '/100');
+        let res = eval(expr);
+
+        if (bigos) {
+            if (!lastOpIsResult) bigosValue = res + 25;
+            else bigosValue += 1;
+            res = bigosValue;
+            btnBigos.classList.add('bigos-blink');
+            btnBigos.style.background = 'var(--neon)';
+        }
+
+        if (modoOncenal) {
+            const rounded = Math.round(res);
+            if (rounded < 0) disp.innerText = String(rounded);
+            else if (rounded === 0) disp.innerText = '';
+            else disp.innerText = decimalAOncenal(rounded);
+        } else {
+            disp.innerText = parseFloat(res.toPrecision(16).replace(/\.0+$|(?<=\.[0-9]*[1-9])0+$/g, ''));
+        }
+
+        lastOpIsResult = true;
+        contadorAciertos++;
+        sonidoAcierto();
+        if (contadorAciertos % 7 === 0) { sonidoGrito(); disp.innerText = `¡${disp.innerText}! (Combo 7 🤠)`; }
+        if (conscience) initLife();
+    } catch {
+        disp.innerText = 'Error';
+        sonidoError();
+    }
+}
 
         function toggleAdvanced() { advanced = !advanced; document.getElementById('filaAvanzada').style.display = advanced ? 'grid' : 'none'; }
         // ============================================================
@@ -980,6 +990,13 @@ if (btnSkinInit) btnSkinInit.textContent = '🎨 Auto';
             bigos = !bigos; lastOpIsResult = false;
             if (!bigos) { btnBigos.classList.remove('bigos-blink'); btnBigos.style.background = ''; }
         }
+        
+        function toggleClasico() {
+    modoClasico = !modoClasico;
+    const btn = document.getElementById('btnClasico');
+    btn.textContent = `🧮 Clásico: ${modoClasico ? 'ON' : 'OFF'}`;
+    btn.classList.toggle('activo', modoClasico);
+}
         function toggleConscience() {
             conscience = !conscience;
             if (conscience) {
@@ -2372,6 +2389,7 @@ actualizarCalendario();
         window.iniciarSaga = iniciarSaga;
         window.cerrarSagaJuego = cerrarSagaJuego;
         window.reiniciarRecords = reiniciarRecords;
+        window.toggleClasico = toggleClasico;
     </script>
 </body>
 </html>
