@@ -903,7 +903,12 @@ body.skin-crazy .calc-buttons button.boton-especial {
                     btnBigos.style.background = 'var(--neon)';
                 }
 
-                if (modoOncenal) disp.innerText = decimalAOncenal(Math.round(res));
+                if (modoOncenal) {
+    const rounded = Math.round(res);
+    if (rounded < 0) disp.innerText = String(rounded);
+    else if (rounded === 0) disp.innerText = '';
+    else disp.innerText = decimalAOncenal(rounded);
+}
                 else disp.innerText = parseFloat(res.toPrecision(16).replace(/\.0+$|(?<=\.[0-9]*[1-9])0+$/g, ''));
 
                 lastOpIsResult = true;
