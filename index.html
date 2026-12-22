@@ -883,7 +883,11 @@ body.skin-crazy .calc-buttons button.boton-especial {
 
         function calc() {
             if (piMode) return;
-            try {
+            try { 
+                if (!disp.innerText || disp.innerText.trim() === '') {
+            disp.innerText = 'Error';
+            return;
+        }
                 let expr = disp.innerText;
                 expr = expr.replace(/°/g, '10');
                 expr = expr.replace(/√/g, 'Math.sqrt');
