@@ -32,6 +32,45 @@
         }
         .pantalla { display: none; width: 100%; max-width: 800px; }
         .pantalla.activa { display: block; }
+        /* ===== CORRECCIÓN DE CONTRASTE EN SKIN DÍA ===== */
+body.skin-dia .result-box {
+    background: #ffffff;
+    color: #222222;
+    border-left-color: #ffcc00;
+}
+body.skin-dia .calc-display {
+    background: #ffffff;
+    color: #222222;
+    border-color: #999999;
+}
+body.skin-dia .calendario-fecha,
+body.skin-dia .calendario-hora,
+body.skin-dia .calendario-detalle,
+body.skin-dia .calendario-decimal {
+    color: #222222;
+}
+body.skin-dia .section h2 {
+    color: #0066cc;
+}
+body.skin-dia .footer-note {
+    color: #444444;
+}
+body.skin-dia input[type="number"],
+body.skin-dia input[type="text"],
+body.skin-dia input[type="date"] {
+    background: #ffffff;
+    color: #222222;
+    border-color: #999999;
+}
+body.skin-dia .calc-buttons button {
+    background: #f0f0f0;
+    color: #222222;
+    border-color: #bbbbbb;
+}
+body.skin-dia .calc-buttons button.boton-especial {
+    background: #ffcc00 !important;
+    color: #222222 !important;
+}
 
         /* Pantalla de inicio */
         .pantalla-inicio { text-align: center; padding: 20px; }
