@@ -450,6 +450,7 @@ body.skin-crazy .calc-buttons button.boton-especial {
         <div class="calc-container">
             <h2 style="color: var(--naranja); text-align: center;">Calculadora Rayo Ranchero &7</h2>
             <div class="calc-display" id="display">0</div>
+            <div id="comboMsg" style="text-align: center; color: var(--dorado); font-weight: bold; font-size: 1.1rem; min-height: 1.5rem; margin-bottom: 8px;"></div>
             <div class="calc-buttons" id="tecladoBase"></div>
             <div class="calc-buttons" id="filaAvanzada" style="display: none; margin-top: 8px;"></div>
             <div class="modes">
@@ -928,7 +929,14 @@ let modoClasico = true; // por defecto: clásico
         lastOpIsResult = true;
         contadorAciertos++;
         sonidoAcierto();
-        if (contadorAciertos % 7 === 0) { sonidoGrito(); disp.innerText = `¡${disp.innerText}! (Combo 7 🤠)`; }
+        if (contadorAciertos % 7 === 0) {
+    sonidoGrito();
+    const comboMsg = document.getElementById('comboMsg');
+    if (comboMsg) {
+        comboMsg.textContent = `¡Combo 7 🤠!`;
+        setTimeout(() => { comboMsg.textContent = ''; }, 1500);
+    }
+}
         if (conscience) initLife();
     } catch {
         disp.innerText = 'Error';
