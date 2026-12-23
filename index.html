@@ -877,16 +877,19 @@ body.skin-crazy .calc-buttons button.boton-especial {
         function action(v) {
     if (piMode) return;
     if (v === '=') {
-        if (lastOpIsResult && ultimaOp && !piMode) {
-            const resultadoActual = parseFloat(disp.innerText);
-            if (!isNaN(resultadoActual)) {
-                const nuevaExpr = `${resultadoActual}${ultimaOp.operador}${ultimaOp.operando}`;
-                disp.innerText = nuevaExpr;
-            }
+    if (lastOpIsResult && ultimaOp && !piMode) {
+        let resultadoActual = parseFloat(disp.innerText);
+        if (isNaN(resultadoActual)) {
+            resultadoActual = oncenalADecimal(disp.innerText);
         }
-        calc();
-        return;
+        if (!isNaN(resultadoActual)) {
+            const nuevaExpr = `${resultadoActual}${ultimaOp.operador}${ultimaOp.operando}`;
+            disp.innerText = nuevaExpr;
+        }
     }
+    calc();
+    return;
+}
     lastOpIsResult = false;
     if (v === 'C') { disp.innerText = '0'; return; }
     if (v === '←') { disp.innerText = disp.innerText.slice(0, -1) || '0'; return; }
