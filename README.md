@@ -16,13 +16,13 @@ Su tesis central es la superación de la asimetría estructural del sistema deci
 
 ### Propiedades estructurales verificables
 
-* **Centro real en el 6:** eje entero y único del ciclo.
-* **Simetría bilateral 5-6-5:** 5 posiciones a cada lado del eje central.
-* **Acarreo en el Once Real (11):** el ciclo se cierra en 11, no en 10.
-* **Eduardobigos:** secuencia activa de unidades `1, 2, 3, 4, 5, 6, 7, 8, 9, °`.
-* **El décimo símbolo (`°`, `⚡`, `&` o el 5 modificado) se pronuncia **"at"** y representa el valor 10.
-* **Ábaco Simétrico Oncenal:** 11 cuentas por varilla, con cuenta central diferenciada (color/textura) como eje físico de equilibrio.
-* **Simbología del Rayo:** glifos propios (`⚡`, `°`, 5 modificado de 3 segmentos) para la décima unidad.
+- **Centro real en el 6:** eje entero y único del ciclo.
+- **Simetría bilateral 5-6-5:** 5 posiciones a cada lado del eje central.
+- **Acarreo en el Once Real (11):** el ciclo se cierra en 11, no en 10.
+- **Eduardobigos:** secuencia activa de unidades `1, 2, 3, 4, 5, 6, 7, 8, 9, °`.
+- **El décimo símbolo (`°`, `⚡`, `&` o el 5 modificado) se pronuncia **"at"** y representa el valor 10.
+- **Ábaco Simétrico Oncenal:** 11 cuentas por varilla, con cuenta central diferenciada (color/textura) como eje físico de equilibrio.
+- **Simbología del Rayo:** glifos propios (`⚡`, `°`, 5 modificado de 3 segmentos) para la décima unidad.
 
 ### Delimitación de alcance
 
@@ -46,23 +46,33 @@ Esta obra **no pretende reemplazar el sistema decimal ni corregir la matemática
 
 Este repositorio contiene un archivo `index.html` autocontenido (HTML + CSS + JavaScript). No requiere instalación ni dependencias externas.
 
-* **En local:** descarga el repositorio y abre `index.html` en cualquier navegador moderno.
-* **En línea:** activa GitHub Pages en la configuración del repositorio (rama `main`, carpeta raíz) y accede a la URL generada.
+- **En local:** descarga el repositorio y abre `index.html` en cualquier navegador moderno.
+- **En línea:** activa GitHub Pages en la configuración del repositorio (rama `main`, carpeta raíz) y accede a la URL generada.
 
 ---
 
-## 📚 Registro y derechos
+## Licencia y atribución
 
-* **Obra registrada:** DNDA, Colombia (Sistema Oncenal / Eduardobigos / Ábaco Simétrico Oncenal).
-* **Licencia:** Obra registrada. Uso pedagógico y de referencia con atribución al autor. Para usos comerciales, contactar al titular de derechos.
+**Obra:** Sistema Oncenal — EDUARDOBIGOS™  
+**Titular de derechos:** Eduardo Alfonso Rojas Rojas (firma pública: Rayo Ranchero Oncenal™)  
+**Registro:** Dirección Nacional de Derecho de Autor (DNDA), Colombia.  
+**Origen:** Bogotá D.C., Colombia.
+
+**Condiciones de uso:**
+- **Uso pedagógico y exploración:** permitido con atribución visible al autor.
+- **Atribución requerida:** *Sistema Oncenal — Eduardo Alfonso Rojas Rojas (Rayo Ranchero Oncenal™)*.
+- **Modificación y copias educativas:** permitidas sin fines de lucro, conservando esta nota de autoría y sin alterar el crédito original.
+- **Uso comercial o integración en productos de pago:** requiere autorización previa y expresa del titular.
+
+**Alcance:** propuesta de notación, diseño pedagógico y herramientas de apoyo. No pretende sustituir el sistema decimal ni modificar la matemática formal; el marco de *Ciencia Suprafísica* / *Matemáticas Suprafísicas* se presenta como capa simbólica y didáctica.
 
 ---
 
 ## 🔗 Enlaces del autor
 
-* **X (Twitter):** [@edumotivacional](https://x.com/edumotivacional)
-* **TikTok:** [@rayoranchero](https://www.tiktok.com/@rayoranchero)
-* **GitHub:** [RayoRanchero](https://github.com/RayoRanchero)
+- **X (Twitter):** [@edumotivacional](https://x.com/edumotivacional)
+- **TikTok:** [@rayoranchero](https://www.tiktok.com/@rayoranchero)
+- **GitHub:** [RayoRanchero](https://github.com/RayoRanchero)
 
 ---
 
