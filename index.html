@@ -457,6 +457,7 @@ body.skin-crazy .calc-buttons button.boton-especial {
                 <button onclick="toggleAdvanced()">🔁 Adv</button>
                 <button onclick="toggleConscience()">🤖 Consciencia</button>
                 <button onclick="toggleClasico()" id="btnClasico" class="activo">🧮 Clásico: ON</button>
+                <button onclick="toggleSonido()" id="btnSonido">🔇 Sonido: OFF</button>
                 <button onclick="toggleOncenal()" id="btnOncenal">Oncenal: OFF</button>
                 <button onclick="toggleBigos()" id="btnBigos">🌀 BIGOS</button>
                 <button onclick="togglePi()" id="btnPi">π</button>
@@ -725,8 +726,11 @@ body.skin-crazy .calc-buttons button.boton-especial {
         // ============================================================
                 // 4. CALCULADORA &25-GO
         // ============================================================
-       let advanced = false, skin = false, bigos = false, conscience = false;
-let modoClasico = true; // por defecto: clásico
+        let advanced = false, skin = false, bigos = false, conscience = false;
+        let sonidoActivo = false; // por defecto: silencio
+        let modoClasico = true; // por defecto: clásico
+        let ultimaOp = null; // { operador: '+', operando: 1 }
+        let ultimoResultado = null;
         let lastOpIsResult = false, bigosValue = 0;
         let piMode = false, piIndex = 0;
         const PI_DIGITS = '3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
@@ -838,51 +842,68 @@ let modoClasico = true; // por defecto: clásico
 
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function reproducirTono(frecuencia, duracion, tipo = 'sine') {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = tipo;
-            osc.frequency.value = frecuencia;
-            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duracion);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + duracion);
-        }
+    if (!sonidoActivo) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = tipo;
+    osc.frequency.value = frecuencia;
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duracion);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duracion);
+}
         function sonidoRayo() { reproducirTono(880, 0.15, 'sawtooth'); setTimeout(() => reproducirTono(440, 0.1, 'square'), 50); }
         function sonidoAcierto() { reproducirTono(523.25, 0.1, 'triangle'); setTimeout(() => reproducirTono(659.25, 0.1, 'triangle'), 100); }
         function sonidoError() { reproducirTono(200, 0.3, 'sawtooth'); }
         function sonidoGrito() {
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.2);
-            osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.5);
-            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
-        }
+    if (!sonidoActivo) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.2);
+    osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.5);
+}
         function sonidoBorrar() { reproducirTono(300, 0.08, 'square'); }
 
         function action(v) {
-            if (piMode) return;
-            lastOpIsResult = false;
-            if (v === 'C') { disp.innerText = '0'; return; }
-            if (v === '←') { disp.innerText = disp.innerText.slice(0, -1) || '0'; return; }
-            if (v === 'π') { togglePi(); return; }
-            if (v === '°') {
-                if (disp.innerText === '0') disp.innerText = '°';
-                else disp.innerText += '°';
-                sonidoRayo();
-                return;
+    if (piMode) return;
+    if (v === '=') {
+        if (lastOpIsResult && ultimaOp && !piMode) {
+            const resultadoActual = parseFloat(disp.innerText);
+            if (!isNaN(resultadoActual)) {
+                const nuevaExpr = `${resultadoActual}${ultimaOp.operador}${ultimaOp.operando}`;
+                disp.innerText = nuevaExpr;
             }
-            if (v === '=') { calc(); return; }
-            if (v === '×') v = '*';
-            if (v === '÷') v = '/';
-            if (v === '−') v = '-';
-            disp.innerText = disp.innerText === '0' ? v : disp.innerText + v;
-            if ('*/'.includes(v)) sonidoRayo();
-            else reproducirTono(600, 0.05);
         }
+        calc();
+        return;
+    }
+    lastOpIsResult = false;
+    if (v === 'C') { disp.innerText = '0'; return; }
+    if (v === '←') { disp.innerText = disp.innerText.slice(0, -1) || '0'; return; }
+    if (v === 'π') { togglePi(); return; }
+    if (v === '°') {
+        if (disp.innerText === '0') disp.innerText = '°';
+        else disp.innerText += '°';
+        sonidoRayo();
+        return;
+    }
+    if (v === '×') v = '*';
+    if (v === '÷') v = '/';
+    if (v === '−') v = '-';
+    disp.innerText = disp.innerText === '0' ? v : disp.innerText + v;
+    if ('*/'.includes(v)) sonidoRayo();
+    else reproducirTono(600, 0.05);
+}
 
         function calc() {
     if (piMode) return;
@@ -909,6 +930,14 @@ let modoClasico = true; // por defecto: clásico
         expr = expr.replace(/%/g, '/100');
         let res = eval(expr);
 
+        // Guardar la última operación binaria para repetir
+        const matchOp = expr.match(/([+\-*/])(\d+(\.\d+)?)$/);
+        if (matchOp) {
+            ultimaOp = { operador: matchOp[1], operando: parseFloat(matchOp[2]) };
+        } else {
+            ultimaOp = null;
+        }
+
         if (bigos) {
             if (!lastOpIsResult) bigosValue = res + 25;
             else bigosValue += 1;
@@ -930,13 +959,13 @@ let modoClasico = true; // por defecto: clásico
         contadorAciertos++;
         sonidoAcierto();
         if (contadorAciertos % 7 === 0) {
-    sonidoGrito();
-    const comboMsg = document.getElementById('comboMsg');
-    if (comboMsg) {
-        comboMsg.textContent = `¡Combo 7 🤠!`;
-        setTimeout(() => { comboMsg.textContent = ''; }, 1500);
-    }
-}
+            sonidoGrito();
+            const comboMsg = document.getElementById('comboMsg');
+            if (comboMsg) {
+                comboMsg.textContent = `¡Combo 7 🤠!`;
+                setTimeout(() => { comboMsg.textContent = ''; }, 1500);
+            }
+        }
         if (conscience) initLife();
     } catch {
         disp.innerText = 'Error';
@@ -1004,6 +1033,13 @@ if (btnSkinInit) btnSkinInit.textContent = '🎨 Auto';
     const btn = document.getElementById('btnClasico');
     btn.textContent = `🧮 Clásico: ${modoClasico ? 'ON' : 'OFF'}`;
     btn.classList.toggle('activo', modoClasico);
+}
+
+function toggleSonido() {
+    sonidoActivo = !sonidoActivo;
+    const btn = document.getElementById('btnSonido');
+    btn.textContent = `🔊 Sonido: ${sonidoActivo ? 'ON' : 'OFF'}`;
+    btn.classList.toggle('activo', sonidoActivo);
 }
         function toggleConscience() {
             conscience = !conscience;
@@ -2398,6 +2434,7 @@ actualizarCalendario();
         window.cerrarSagaJuego = cerrarSagaJuego;
         window.reiniciarRecords = reiniciarRecords;
         window.toggleClasico = toggleClasico;
+        window.toggleSonido = toggleSonido;
     </script>
 </body>
 </html>
