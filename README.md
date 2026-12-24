@@ -51,6 +51,13 @@ Este repositorio contiene un archivo `index.html` autocontenido (HTML + CSS + Ja
 
 ---
 
+## 📥 Descargas
+
+- **Todo el repositorio (ZIP):** [Download ZIP](https://github.com/RayoRanchero/sistema-oncenal/archive/refs/heads/main.zip)
+- **index.html:** [Ver/Descargar](https://github.com/RayoRanchero/sistema-oncenal/blob/main/index.html)
+- **calculadora-ligera.html:** [Ver/Descargar](https://github.com/RayoRanchero/sistema-oncenal/blob/main/calculadora-ligera.html)
+- **ManualAbacoOncenal.pdf:** [Ver/Descargar](https://github.com/RayoRanchero/sistema-oncenal/blob/main/ManualAbacoOncenal.pdf)
+
 ## Licencia y atribución
 
 **Obra:** Sistema Oncenal — EDUARDOBIGOS™  
