@@ -65,6 +65,27 @@ Este repositorio contiene un archivo `index.html` autocontenido (HTML + CSS + Ja
 **Registro:** Dirección Nacional de Derecho de Autor (DNDA), Colombia.  
 **Origen:** Bogotá D.C., Colombia.
 
+---
+
+## ⚖️ Alcance y límites
+
+### Lo que el Sistema Oncenal es
+- Propuesta de notación de base 11 con 10 símbolos activos (`1-9, °`) y acarreo en 11.
+- Centro real en el **6** con simetría bilateral **5-6-5**.
+- Décimo símbolo `°` ("at") como unidad individual.
+- `()` como **vacío/reposo**; negativos como **desequilibrio** (`-1`, `-2`...).
+- Calendario regular: 11 meses de 33 días + **Días del At** (365 días).
+- Marco simbólico y pedagógico: *Matemáticas Suprafísicas*.
+
+### Lo que el Sistema Oncenal no es
+- **No reemplaza** el sistema decimal ni la matemática formal.
+- **No mejora** la precisión aritmética ni el rendimiento de máquinas (el cálculo interno es binario/decimal).
+- **No es** un calendario más preciso astronómicamente que el gregoriano: ambos absorben el residuo del año trópico, con convenciones distintas.
+- **No es** una tecnología de punta ni una herramienta de seguridad.
+
+### Elección de diseño, no superioridad
+Las diferencias (centro entero en 6, simetría 5-6-5, ausencia de cero activo, meses uniformes) son **decisiones de diseño y didáctica**, no una superioridad objetiva frente a la matemática convencional. Su valor está en la **pedagogía, la simetría estructural y la exploración de numeraciones alternativas**.
+
 **Condiciones de uso:**
 - **Uso pedagógico y exploración:** permitido con atribución visible al autor.
 - **Atribución requerida:** *Sistema Oncenal — Eduardo Alfonso Rojas Rojas (Rayo Ranchero Oncenal™)*.
