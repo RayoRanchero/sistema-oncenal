@@ -894,8 +894,9 @@ body.skin-crazy .calc-buttons button.boton-especial {
     if (v === 'C') { disp.innerText = '0'; return; }
     if (v === '←') { disp.innerText = disp.innerText.slice(0, -1) || '0'; return; }
     if (v === 'π') { togglePi(); return; }
+    if (v === '√') { disp.innerText = '√' + (disp.innerText === '0' ? '' : disp.innerText); return; }       
     if (v === '°') {
-        if (disp.innerText === '0') disp.innerText = '°';
+    if (disp.innerText === '0') disp.innerText = '°';
         else disp.innerText += '°';
         sonidoRayo();
         return;
@@ -917,7 +918,7 @@ body.skin-crazy .calc-buttons button.boton-especial {
         }
         let expr = disp.innerText;
         expr = expr.replace(/°/g, '10');
-        expr = expr.replace(/√/g, 'Math.sqrt');
+        expr = expr.replace(/√(\d+(\.\d+)?)/g, 'Math.sqrt($1)');
         expr = expr.replace(/\^/g, '**');
         if (modoClasico) {
             expr = expr.replace(/sin\(/g, 'Math.sin((Math.PI/180)*');
